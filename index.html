@@ -1,0 +1,2072 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://fonts.googleapis.com https://fonts.gstatic.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#F8F7F4">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="TaskChute Open">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <title>TaskChute Open</title>
+  <link rel="stylesheet" media="print" onload="this.media='all'" referrerpolicy="no-referrer" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400..700&amp;display=swap">
+  <style>
+    /* ここから「Section・Projectなど」の手前までは、11月につくったTFGのデザインのまま */
+    :root{--ink:#1F3A5F;--muted:#5A5D62;--navy:#1F3A5F;--paper:#FFFFFF;--line:#D2DAE5;--white:#FFFFFF;--gold:#C2528C;--red:#C2528C;font-family:-apple-system,BlinkMacSystemFont,"Noto Sans JP",sans-serif;color:var(--ink);background:var(--paper);font-size:17px}
+    *{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}button{min-height:44px;border:1px solid var(--line);border-radius:12px;padding:10px 16px;color:var(--ink);background:var(--white);cursor:pointer;font-weight:600}button:hover{border-color:#85888D}button:disabled{opacity:.45;cursor:wait}button.primary{background:var(--navy);color:white;border-color:var(--navy)}button.quiet{background:transparent}button.danger{color:var(--red)}input{width:100%;min-height:46px;padding:10px 12px;border:1px solid #D2DAE5;border-radius:10px;background:white;color:var(--ink);font-size:17px}input:focus,button:focus-visible,summary:focus-visible{outline:3px solid #C2528C;outline-offset:2px}input[type=checkbox]{width:20px;min-height:20px;accent-color:var(--navy)}label{display:block;font-size:.85rem;font-weight:600}label input{margin-top:7px}h1,h2,h3,p{margin:0}h1{font-size:1.55rem;letter-spacing:.04em}h2{font-size:1.05rem}h3{font-size:1rem}p{line-height:1.7}small,.muted{color:var(--muted)}small{font-size:.8rem}.wrap{max-width:980px;margin:auto;padding:28px 28px 64px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:26px}.brand{display:flex;align-items:center;gap:12px}.mark{width:42px;height:42px;background:var(--navy);color:var(--paper);border-radius:50%;display:grid;place-items:center;font-size:25px}.eyebrow{font-size:.72rem;letter-spacing:.13em;color:var(--muted);margin-bottom:5px}.datebar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:20px 0}.datebar input{width:170px}.datebar strong{margin-right:auto}.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:24px 0 12px}.card{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:17px;margin-bottom:10px}.task-top{display:flex;align-items:flex-start;gap:12px}.task-main{min-width:0;flex:1}.task-title{font-weight:600;overflow-wrap:anywhere;line-height:1.6}.task-meta{font-size:.8rem;color:var(--muted);margin-top:5px;line-height:1.8}.task-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.task-actions button{font-size:.85rem;padding:8px 12px}.status{display:inline-block;border-radius:6px;padding:2px 7px;background:#EBF0F7;font-size:.72rem;margin-right:8px}.status.running{background:#F8E3EE}.status.paused{background:#F8E3EE}.status.done,.status.skipped{background:#EBF0F7}.completed{opacity:.75}.empty{border:1px dashed #D2DAE5;text-align:center;padding:30px 18px;border-radius:16px;line-height:1.8;color:var(--muted)}.add-form{display:grid;grid-template-columns:minmax(0,1fr) 100px auto;gap:10px;align-items:end;padding:18px;background:#EBF0F7;border-radius:16px;margin:14px 0 22px}.add-form button{min-height:46px}.days{grid-column:1/-1;display:flex;gap:12px;flex-wrap:wrap}.days label{display:flex;align-items:center;gap:5px}.days input{margin:0}.routine{display:flex;align-items:center;gap:12px}.routine>div{flex:1;min-width:0}details{margin-top:22px}summary{cursor:pointer;padding:12px 0;font-weight:600;min-height:44px}.notice{border-radius:12px;padding:12px 16px;background:#F8E3EE;color:#1F3A5F;margin-bottom:16px;line-height:1.7;overflow-wrap:anywhere}.notice.success{background:#EBF0F7;color:var(--navy)}.hidden{display:none!important}.sync{font-size:.75rem;color:var(--muted);min-height:24px;margin:8px 0;text-align:right}.demo-banner{background:#F8E3EE;color:#1F3A5F;padding:10px 16px;text-align:center;font-size:.8rem;line-height:1.6}dialog{border:1px solid var(--line);border-radius:20px;padding:24px;max-width:640px;width:calc(100% - 28px);max-height:90dvh;color:var(--ink);background:var(--white)}dialog::backdrop{background:#1F3A5F88}dialog h2{margin-bottom:18px}.editor-grid{display:grid;grid-template-columns:1fr 100px;gap:12px}.segment{padding:12px 0;border-bottom:1px solid var(--line)}.segment-fields{display:grid;grid-template-columns:1fr 1fr;gap:8px}.segment input{min-width:0}.segment button{margin-top:8px}.dialog-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:20px;position:sticky;bottom:-24px;background:var(--white);padding:12px 0}.caption{font-size:.8rem;color:var(--muted);margin:12px 0}.caption:empty{display:none}.routine-new{margin:12px 0}#routineEditor .routine-edit-grid.one{grid-template-columns:minmax(0,1fr)}.iconbutton{padding:8px 12px}.history-note{margin-bottom:14px}.loading{padding:40px;text-align:center;color:var(--muted)}
+    @media(max-width:600px){.wrap{padding:20px 16px 40px}.top{margin-bottom:20px}h1{font-size:1.3rem}.mark{width:36px;height:36px}.add-form{grid-template-columns:minmax(0,1fr) 85px;padding:14px}.add-form button{grid-column:1/-1}.datebar strong{width:100%}.card{padding:14px}.task-actions button{flex-grow:1}.segment-fields{grid-template-columns:1fr}.editor-grid{grid-template-columns:minmax(0,1fr) 85px}dialog{padding:18px}.datebar input{width:155px}.datebar button{padding:10px 12px}}
+    .top{margin-bottom:14px}.datebar{margin:12px 0}.task-number{font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums;min-width:24px;padding-top:5px}.task-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:12px 0 8px;margin-top:10px;border-top:1px solid var(--line)}.task-facts small{display:block;margin-bottom:5px;font-size:.72rem}.task-facts strong{font-size:.95rem;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.task-facts .actual-value{color:var(--navy)}.completed{opacity:1;background:#EBF0F7}.task-running{border-color:#1F3A5F;box-shadow:inset 4px 0 #1F3A5F}.task-next{border-color:#D2DAE5}.forecast{font-size:.8rem;color:var(--muted);line-height:1.7;margin-top:4px}.log-details{margin-top:8px}.log-details summary{font-size:.8rem;color:var(--muted);padding:8px 0}.log-entry{font-size:.8rem;border-bottom:1px solid var(--line);padding:7px 0;line-height:1.6}.add-details{margin:8px 0 14px}.add-details summary{font-size:.9rem}.add-form{margin:4px 0 12px}.sectionhead{margin:18px 0 4px}.task-actions{margin-top:8px}.routine{flex-wrap:wrap}.routine>div{min-width:240px}.routine-next{margin:4px 0 0;font-size:.9rem;color:var(--navy);font-weight:600}.repeat-note{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;margin:12px 0;padding:10px 12px;background:#fff;border:1px solid var(--line);border-radius:10px;font-size:.9rem}.routine.shown{border-color:#C2528C;box-shadow:0 0 0 1px #C2528C}.repeat-note p{margin:0;flex:1;min-width:200px}.routine-sec-box{margin:8px 0}.routine-sec-box>summary{font-size:1rem;padding:10px 12px;background:#EBF0F7;border-left:5px solid var(--navy);margin-bottom:8px}.routine-origin{padding:12px;background:#EBF0F7;border-radius:10px;margin:14px 0;font-size:.9rem}.routine-start{margin:14px 0}.overrun{margin:8px 0;color:#C2528C;font-size:.8rem}.routine-badge{font-size:.8rem;color:var(--navy);align-self:center;padding:8px 0}
+    @media(max-width:600px){.wrap{padding:16px 12px 40px}.top{margin-bottom:10px}.task-facts{gap:6px}.task-facts strong{font-size:.85rem}.task-top{gap:7px}.task-number{min-width:22px}.task-actions button{padding:8px 10px;font-size:.8rem}.card{padding:13px}.datebar strong{width:auto;margin-right:auto}.datebar{gap:6px}.datebar input{width:145px}.datebar button{padding:8px 10px}.datebar strong{font-size:.9rem;width:100%}.days label{min-height:44px}}
+    .brand{min-width:0}.brand>div{min-width:0}.mark{flex-shrink:0}.brand-title{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:12px;row-gap:2px;line-height:1.3}.brand-short{font-size:1.7rem;letter-spacing:.06em}.brand-full{font-size:.95rem;font-weight:500;letter-spacing:0}.top>button{flex-shrink:0}@media(max-width:600px){.brand-title{display:block}.brand-full{display:block;font-size:.78rem;margin-top:3px}.brand-short{font-size:1.45rem}}
+    /* Compact list: 36px on desktop, 52px on phones. Details expand on demand. */
+    .wrap{max-width:1320px;padding:14px 22px 40px}.top{margin-bottom:8px}.mark{width:30px;height:30px;font-size:20px}.brand-short{font-size:1.35rem}.brand-full{font-size:.8rem}.brand{gap:8px}.top>button{min-height:32px;padding:4px 12px}.datebar{margin:6px 0;gap:6px}.datebar input{min-height:32px;height:32px;padding:3px 8px}.datebar button{min-height:32px;padding:4px 10px}.datebar strong{font-size:.9rem}
+    .overrun{margin:4px 0;font-size:.7rem}.sectionhead{margin:10px 0 0}.sectionhead h2{font-size:.85rem}.sectionhead small{font-size:.7rem}.add-details{margin:0}.add-details>summary{min-height:28px;padding:4px 0;font-size:.75rem}
+    .list-columns,.task-line{display:grid;grid-template-columns:26px var(--act) minmax(120px,1fr) 80px 80px 60px 60px 18px;gap:6px;align-items:center}.list-columns{height:26px;padding:0 8px;color:var(--muted);font-size:13px;border-bottom:1px solid var(--line)}.list-columns>span:nth-child(n+4){text-align:right}.task-row{margin:0;border-bottom:1px solid var(--line);background:var(--white)}.task-row:nth-child(even){background:#FFFFFF}.task-row.done{color:#5A5D62}.task-row.running{background:#F8E3EE;box-shadow:inset 3px 0 var(--navy)}.task-row.task-next{box-shadow:inset 3px 0 #D2DAE5}.task-line{padding:0 8px;height:36px;min-height:36px;cursor:pointer;font-size:15px;font-weight:400;list-style:none}.task-line::-webkit-details-marker{display:none}.row-number{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}.row-title{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}.row-facts{display:contents}.row-fact{font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}.row-fact-label{display:none}.row-duration{color:var(--navy)}.row-action{display:flex;justify-content:center}.row-action button{min-height:30px;height:30px;border-radius:5px;padding:2px 9px;font-size:14px}.row-chevron{color:var(--muted);text-align:center;font-size:20px}.task-row[open]>.task-line .row-chevron{transform:rotate(90deg)}.row-expanded>.card{margin:0;padding:12px 16px;border:0;border-top:1px dashed var(--line);border-radius:0;background:#EBF0F7}.row-expanded .task-facts{margin-top:6px;padding:6px 0}.row-expanded .task-actions button{min-height:36px}.row-expanded .log-details{margin-top:4px}.row-expanded .log-details summary{min-height:32px}.task-row[open]{border-bottom-color:#85888D}
+    @media(max-width:600px){.wrap{padding:8px 8px 30px}.top{margin-bottom:4px}.brand-title{display:flex;column-gap:7px}.brand-short{font-size:1rem;letter-spacing:0;white-space:nowrap}.top .brand{flex-shrink:0}.top .top-right{flex-shrink:1;min-width:0}.top-right button{flex-shrink:0}.mark{width:26px;height:26px;font-size:18px}.top>button{font-size:.75rem;padding:4px 8px}.datebar{gap:4px}.datebar strong{width:auto;font-size:.72rem}.datebar input{width:130px;font-size:15px}.datebar button{padding:3px 8px;font-size:.75rem}.sectionhead{margin-top:7px}.list-columns{display:none}.task-line{height:52px;min-height:52px;grid-template-columns:20px var(--act) minmax(0,1fr) 14px;grid-template-rows:30px 18px;gap:0 4px;padding:2px 5px}.row-number{grid-column:1;grid-row:1;font-size:12px}.row-action{grid-column:2;grid-row:1}.row-title{grid-column:3;grid-row:1;font-size:14px}.row-action button{min-height:28px;height:28px;font-size:13px;padding:2px 7px}.row-chevron{grid-column:4;grid-row:1;font-size:18px}.row-facts{display:grid;grid-column:1/5;grid-row:2;grid-template-columns:1.1fr 1.1fr .85fr .85fr;gap:4px}.row-fact{display:flex;gap:3px;justify-content:flex-end;font-size:12px;line-height:18px}.row-fact-label{display:inline;color:var(--muted);font-size:11px}.row-expanded>.card{padding:10px}.row-expanded .task-title{white-space:normal;font-size:.85rem}.row-expanded .task-facts strong{font-size:.8rem}}
+    /* Section・Project・マルチタスク予定など、あとから足した部分 */
+    select{width:100%;min-height:46px;padding:10px 12px;border:1px solid #D2DAE5;border-radius:10px;background:white;color:var(--ink);font-size:17px}select:focus{outline:3px solid #C2528C;outline-offset:2px}label select{margin-top:7px}
+    .top-right{display:flex;align-items:center;gap:10px;flex-shrink:0}.top-right button{min-height:32px;padding:4px 12px}.save-state{font-size:.72rem;color:var(--muted);white-space:nowrap}.save-state.waiting{color:#C2528C}
+    .notice{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:6px 12px;font-size:.8rem;margin-bottom:8px}.notice span{flex:1;min-width:200px}.notice button{min-height:30px;padding:3px 12px;font-size:.78rem}
+    #content.stale #taskList,#content.stale .board,#content.stale .tiles{opacity:.45;pointer-events:none}
+    .board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 14px;background:var(--white);border:1px solid var(--line);border-radius:8px;padding:4px 10px;margin:0 0 6px}.board button{display:flex;align-items:baseline;gap:8px;min-height:24px;padding:2px 0;border:0;border-radius:4px;background:transparent;font-size:14px;font-weight:400;text-align:left}.board .board-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.board .board-num{font-variant-numeric:tabular-nums;white-space:nowrap}.board .board-num i{font-style:normal;font-size:12px;color:var(--muted);margin-right:3px}.board .over{color:var(--muted)}.board .now .board-name{font-weight:700;color:var(--navy)}.short-time{color:var(--red);font-weight:600}
+    .section-row{display:flex;align-items:center;gap:12px;height:30px;padding:0 8px;background:#EBF0F7;border-bottom:1px solid var(--line);font-size:14px}.section-row .section-time{color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}.section-row .section-name{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.section-row .section-bar{flex:0 1 110px;height:4px;border-radius:2px;background:#D2DAE5;overflow:hidden}.section-row .section-bar i{display:block;height:100%;background:var(--navy)}.section-row .section-space{flex:1}.section-row .section-num{font-variant-numeric:tabular-nums;white-space:nowrap}.section-row button{min-height:24px;height:24px;padding:0 9px;border-radius:5px;font-size:15px;line-height:1}
+    .list-columns,.task-line{grid-template-columns:26px var(--act) minmax(120px,1fr) minmax(70px,130px) 80px 80px 60px 60px 18px}.list-columns>span:nth-child(4){text-align:left}.row-project{font-size:13px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .can-drag .task-line{cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.can-drag .row-number{touch-action:none}.task-row.dragging{opacity:0}body.drag-now #taskList>*{transition:transform .12s}.drag-ghost{position:fixed;z-index:30;pointer-events:none;background:var(--white);border-radius:8px;box-shadow:0 6px 22px rgba(31,58,95,.32);overflow:hidden}body.drag-now{cursor:grabbing;user-select:none;-webkit-user-select:none}
+    .add-form{grid-template-columns:minmax(0,1fr) 90px minmax(0,180px) minmax(0,180px) auto;padding:12px}.editor-wide{grid-column:1/-1}.editor-two{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:12px}.editor-check{display:flex;align-items:center;gap:8px;min-height:40px}.editor-check input{margin:0}#routineEditor .routine-edit-names{grid-template-columns:minmax(0,1fr)}#routineEditor .routine-edit-grid{grid-template-columns:100px minmax(0,1fr)}#routineEditDays{gap:6px 6px}
+    @media(max-width:600px){.save-state{font-size:.62rem;white-space:normal;text-align:right;line-height:1.3}.top-right{gap:6px}.top-right button{font-size:.75rem;padding:4px 8px}.board{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 9px;padding:2px 6px}.board button{min-width:0;min-height:24px;font-size:13px;gap:4px}.board .board-num i{font-size:10px;margin-right:0}.section-row{gap:6px;padding:0 5px;font-size:13px;height:30px}.section-row .section-time{font-size:12px}.section-row .section-bar{flex:0 1 26px}.section-row .section-num{font-size:12px}.task-line{grid-template-columns:20px var(--act) minmax(0,1fr) 14px}.row-project{display:none}.add-form{grid-template-columns:minmax(0,1fr) 85px}.add-form button,.add-form .add-half{grid-column:auto}.add-form button{grid-column:1/-1}.add-form .add-pair{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:10px}}
+    @media(min-width:601px){.add-form .add-pair{display:contents}}
+    .settings-form{max-width:560px}.settings-form h3{font-size:.85rem;margin-top:18px}.settings-form .caption{margin:6px 0 10px}.settings-form>label input{display:block;width:160px}.settings-form .notice{margin:10px 0 0}.settings-save{margin-top:16px}.set-section{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:8px;align-items:center;margin-bottom:6px}.set-section input{min-height:40px;padding:6px 10px}.set-section input:disabled{background:transparent;border-color:transparent;color:var(--ink);opacity:1;-webkit-text-fill-color:var(--ink)}.set-section button{min-height:36px;padding:4px 12px;font-size:.8rem}.set-fixed{display:grid;grid-template-columns:110px minmax(0,1fr);gap:8px;padding:5px 0;font-size:.85rem;border-bottom:1px solid var(--line)}.set-fixed span:first-child{font-variant-numeric:tabular-nums;color:var(--muted)}@media(max-width:600px){.set-section{grid-template-columns:100px minmax(0,1fr) auto;gap:5px}.set-section input{padding:6px 6px}.set-section button{padding:4px 8px}}
+    /* マルチ編集モード */
+    .head-right{display:flex;align-items:center;gap:10px}.head-right button{min-height:28px;padding:2px 10px;font-size:.75rem;border-radius:8px}
+    .task-row.can-pick .row-title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.task-row.can-pick .task-line{user-select:none;-webkit-user-select:none}.task-row.no-pick.done{opacity:.4}.task-row.no-pick .task-line{cursor:default}.picking .row-chevron{visibility:hidden}
+    .pick-box{display:block;width:18px;height:18px;border:1.5px solid #85888D;border-radius:4px;background:white;color:white;font-size:15px;line-height:15px;text-align:center}.task-row.picked .pick-box{background:var(--navy);border-color:var(--navy)}.task-row.picked{background:#F8E3EE}
+    .pick-bar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--white);border-top:1px solid #85888D;box-shadow:0 -4px 16px rgba(31,58,95,.12);padding:8px 22px calc(8px + env(safe-area-inset-bottom))}.pick-in{max-width:1276px;margin:auto;display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap}.pick-in strong{font-size:.9rem;white-space:nowrap}.pick-note{flex:1 1 260px;min-width:0;font-size:.75rem;line-height:1.5;color:var(--muted)}.pick-actions{display:flex;gap:6px;margin-left:auto}.pick-actions button{min-height:40px;padding:6px 14px;font-size:.85rem;white-space:nowrap}.pick-actions button:disabled{cursor:default}body.pick-on .wrap{padding-bottom:130px}
+    body.pick-on #notice,#notice.float{position:sticky;top:calc(var(--below,56px) + 4px);z-index:21;margin-bottom:calc(-1*var(--notice,0px))}
+    @media(max-width:600px){.head-right{gap:7px}.pick-bar{padding-left:10px;padding-right:10px}.pick-note{flex-basis:100%;order:3}.pick-note:empty{display:none}.pick-actions button{padding:6px 11px;font-size:.8rem}.pick-box{width:17px;height:17px;line-height:14px;font-size:14px}}
+    @media(max-width:720px){.head-right{gap:4px}.head-right button{padding:2px 5px;font-size:13px}.sectionhead{gap:4px}}
+    @media(max-width:420px){.head-right:has(#pickStart:not(.hidden)) small{display:none}}
+    .row-title .sub-mark{float:right;margin-left:4px;min-height:23px;padding:1px 6px;font-size:13px;line-height:normal;border:1px solid #D2DAE5;border-radius:6px;white-space:nowrap;color:var(--navy);font-weight:600}.row-title .sub-mark.on{background:#C2528C;border-color:#C2528C;color:#fff}.task-row.is-sub .task-line{background:#F8E3EE}
+    @media(max-width:600px){.row-title .sub-mark{min-height:28px;padding:2px 7px;font-size:12px}}
+    :root{font-size:17px;--pink:#C2528C;--gray:#85888D}
+    
+    
+    .section-bar i{background:var(--pink)}
+    .row-title{font-size:15px}.task-line{min-height:40px}.sectionhead h2{font-size:.95rem}.board button.now{background:#F8E3EE;color:#C2528C}
+    .row-fact,.row-project{font-size:13px;font-variant-numeric:tabular-nums}
+    @media(max-width:600px){:root{font-size:16px}.task-line{min-height:56px}.row-title{font-size:14px}.row-fact{font-size:11px}.section-row{font-size:12px}.sectionhead h2{font-size:13px}.board button{font-size:12px}}
+    /* タスク名は1行。長い名前は行を開いて全文を確認できる */
+    @media(min-width:601px){
+      .wrap{max-width:1164px;padding-inline:20px}
+      .board{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 12px}
+      .board button{font-size:15px;min-width:0;min-height:27px}
+      .sectionhead h2{font-size:19px}
+      .sectionhead small,.head-right button,.section-row,.list-columns,.row-number{font-size:15px}
+      
+      .list-columns,.task-line{grid-template-columns:26px var(--act) minmax(0,1fr) clamp(110px,13vw,158px) 98px 98px 82px 82px 18px;column-gap:12px}
+      .list-columns{height:33px;font-weight:600}
+      .task-line{height:auto;min-height:43px;padding-block:5px}
+      .row-title{font-size:19px;line-height:1.28;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:550}
+      .row-title .sub-mark{font-size:14px;margin-top:1px}
+      .row-project{font-size:16px}.row-fact{font-size:17px}
+      .row-action button{font-size:16px;padding:2px 11px;height:33px}
+      .section-row{height:33px}.section-row .section-name{font-size:16px}
+      .sectionhead+.add-details summary,#routineDetails>summary,#settingsDetails>summary{font-size:17px}
+      .task-row.done .row-title{color:#1F3A5F}
+    }
+    @media(min-width:601px) and (max-width:939px){
+      .wrap{padding-inline:10px}.list-columns,.task-line{grid-template-columns:24px var(--act) minmax(0,1fr) 110px 80px 80px 68px 68px 14px;column-gap:6px}
+      .row-fact,.row-project,.board button{font-size:14px}
+    }
+    @media(min-width:601px) and (max-width:809px){
+      .list-columns,.task-line{grid-template-columns:21px var(--act) minmax(0,1fr) minmax(69px,1fr) 69px 60px 60px 12px;column-gap:4px}
+      .row-project,.list-columns>span:nth-child(4){display:none}.row-title{font-size:17px}
+      .row-fact,.board button{font-size:13px}.row-action button{font-size:14px;padding:2px 6px}
+    }
+    @media(max-width:600px){
+      .task-line{height:auto;min-height:60px;grid-template-rows:minmax(32px,auto) 21px}
+      .row-title{font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.35}
+      .row-fact{font-size:12px}.row-facts{grid-column:1/5}
+    }
+    /* 上の4枚のカード：見出し・大きい値・灰色の補足を中央に3行。消化は弧のメーター */
+    .datebar{justify-content:flex-end}
+    .tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding-top:4px}
+    .tile,.board{border:0;border-radius:6px;box-shadow:0 2px 1px -1px rgba(31,58,95,.2),0 1px 1px rgba(31,58,95,.14),0 1px 3px rgba(31,58,95,.12)}
+    .tile{display:flex;flex-direction:column;align-items:center;justify-content:center;height:96px;background:#fff;text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums}
+    .tile-head{display:flex;align-items:center;gap:6px;font-size:14px;line-height:20px;color:var(--navy)}
+    .tile-head svg{width:20px;height:20px;fill:#85888D;flex:none}
+    .tile-value{font-size:22px;line-height:32px;font-weight:500;color:var(--navy)}
+    .tile-sub{display:flex;flex-wrap:wrap;justify-content:center;column-gap:12px;font-size:14px;line-height:20px;color:#5A5D62}
+    .gauge{position:relative;width:124px;height:84px}.gauge svg{display:block;width:100%;height:100%;fill:none;stroke-width:12}
+    .gauge .rail{stroke:#EFEFF0}.gauge .fill{stroke:var(--navy)}
+    .gauge-text{position:absolute;inset:auto 0 4px}.gauge .tile-value{font-size:20px;line-height:27px}
+    @media(max-width:600px){
+      .tiles{gap:5px}.tile{height:74px}.tile-head{font-size:11px;line-height:15px;gap:2px}.tile-head svg{width:14px;height:14px}
+      .tile-value{font-size:17px;line-height:22px}.tiles .tile-sub{font-size:11px;line-height:14px;column-gap:6px}
+      .gauge{width:82px;height:56px}.gauge-text{bottom:0}.gauge .tile-value{font-size:13px;line-height:17px}
+    }
+    /* 固定枠：上の4つの枠と、Sectionの状況。高さ（--fixed）は画面が測って入れる。横向きのスマホのように低い画面では、一覧が見えなくなるので固定しない */
+    html{scroll-padding-top:calc(var(--fixed,56px) + 4px)}
+    .fixed-top{position:sticky;top:0;z-index:5;background:var(--paper);padding-bottom:6px;margin-bottom:2px}.fixed-top .board{margin:8px 0 0;padding:5px 4px;gap:0 18px}.board button{padding:2px 9px}
+    @media(max-width:900px){.fixed-top .board{gap:0 6px}.board button{padding:2px 5px;gap:5px}.tile-sub{font-size:13px;column-gap:8px}}
+    @media(max-width:600px){.fixed-top .board{margin-top:6px;padding:3px 1px;gap:0 1px}.board button{padding:2px 4px;gap:3px}}
+    @media(max-height:460px){.fixed-top{position:static}}
+    /* Sectionの色：一覧の見出しの帯と、固定枠のSectionの状況を、同じ青の系統にそろえる（実行中の紺・Subのピンク・ふつうの白と見分ける） */
+    .section-row{background:#EBF0F7;border-bottom-color:#D2DAE5;box-shadow:inset 5px 0 var(--navy);padding-left:14px;color:var(--navy)}
+    .section-row .section-time{color:var(--navy)}.section-row .section-bar{background:#fff}.section-row button{background:#fff;border-color:#D2DAE5}
+    .board{background:#EBF0F7;border-color:#D2DAE5}.board .board-num i{color:#5A5D62}.board .over{color:#5A5D62}.board button.now{background:#fff;color:#C2528C}
+    @media(max-width:600px){.section-row{padding-left:11px}}
+    /* 番号の右の記号：未着手＝▷（押すと開始）、実行中＝□（押すと終了）、終了＝レ。押せないときの▷は、線だけにする */
+    #content{--act:36px}#carryList,#content.past-day{--act:60px}
+    .row-action .state-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:none;width:32px;height:32px;min-height:0;padding:0;border:0;border-radius:50%;background:var(--navy);color:#fff}
+    .row-action .state-btn svg{display:block;width:22px;height:22px;fill:currentColor}
+    .row-action .state-btn.done{background:var(--gray)}.row-action span.state-btn.pending{background:transparent;color:var(--gray);box-shadow:inset 0 0 0 1.5px var(--gray)}
+    @media(hover:hover){.row-action button.state-btn:hover{filter:brightness(1.18)}}.row-action button.state-btn::after{content:"";position:absolute;inset:-5px -6px}
+    @media(max-width:600px){#content{--act:34px}#carryList,#content.past-day{--act:50px}.row-action .state-btn{width:30px;height:30px}.row-action .state-btn svg{width:20px;height:20px}.row-action button.state-btn::after{inset:-5px -6px -2px}}
+    /* 「今日へ」は字のまま。列の幅いっぱいにして、1行に収める */
+    .task-line .row-action button:not(.state-btn){width:100%;padding-inline:3px;white-space:nowrap}
+    /* 行の色は3つ：実行中＝紺（上の枠と同じ）、ふつう＝白、Sub＝ピンク（上の .is-sub）。実行中のSubは、紺の行に「Sub」の印 */
+    .task-row.running .task-line{background:var(--navy);color:#fff;box-shadow:inset 4px 0 var(--pink)}
+    .running>.task-line :is(.row-number,.row-project,.row-fact,.row-fact-label,.row-duration,.row-chevron){color:#EBF0F7}
+    .running>.task-line .row-action button{background:#C2528C;border-color:#C2528C}.running>.task-line .sub-mark:not(.on){background:transparent;color:#EBF0F7;border-color:#85888D}
+    /* タスクを追加：過去のタスクの予測変換 */
+    .add-name{position:relative;min-width:0}.suggest{position:absolute;z-index:8;left:0;top:calc(100% + 4px);width:max(100%,min(440px,calc(100vw - 48px)));max-height:min(330px,42vh);overflow-y:auto;background:var(--white);border:1px solid #85888D;border-radius:10px;box-shadow:0 8px 24px rgba(31,58,95,.18)}.suggest[hidden]{display:none}
+    .suggest-item{display:flex;align-items:baseline;gap:10px;min-height:44px;padding:10px 12px;border-bottom:1px solid var(--line);cursor:pointer;font-weight:400}.suggest-item:last-child{border-bottom:none}.suggest-item.on,.suggest-item:hover{background:#EBF0F7}.suggest-name{flex:1 1 auto;min-width:0;overflow-wrap:anywhere;font-size:17px;font-weight:600}.suggest-sub{flex:0 1 auto;max-width:48%;overflow-wrap:anywhere;text-align:right;font-size:13px;color:#5A5D62}.suggest-sub span{display:inline-block;margin-left:10px}
+      /* 開始・終了の候補のボタン */
+    .time-picks{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.time-picks button{min-height:30px;padding:3px 10px;border-radius:15px;font-size:13px;font-weight:500;background:#EBF0F7}
+    @media(max-width:600px){.editor-times{grid-template-columns:1fr}.time-picks button{min-height:32px}}
+    /* 一覧の開始・終了は、押すとその場で直せる */
+    .time-tap{cursor:pointer;border-radius:6px;position:relative}@media(hover:hover){.time-tap:hover{background:#85888D40}}.time-tap::after{content:'';position:absolute;inset:-6px -2px -2px}
+    /* 日付の欄（PC）：左は字で打つ欄、右はカレンダーで選ぶボタン */
+    .date-typed{position:relative;display:block}label .date-typed{margin-top:7px}.date-typed input.date-text{margin:0;width:100%;padding-right:36px}.datebar .date-typed{flex:none}.datebar .date-typed input.date-text{width:150px}
+    .date-typed input.date-pick{position:absolute;right:3px;top:0;margin:0;width:32px;min-width:0;height:100%;min-height:0;padding:0;border:0;background:transparent}
+    .date-pick::-webkit-datetime-edit{display:none}.date-pick::-webkit-calendar-picker-indicator{width:18px;height:18px;margin:0 auto;padding:7px;cursor:pointer}.date-pick:disabled{visibility:hidden}
+    .time-pop{position:absolute;z-index:40;background:var(--white);border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 24px #1F3A5F33;padding:10px 12px}
+    .time-pop-head{display:flex;align-items:center;gap:8px}.time-pop-head strong{font-size:14px;white-space:nowrap}
+    .time-pop-head input{width:auto;flex:1;min-width:0;min-height:38px;padding:4px 8px;font-size:17px}.time-pop-head button{min-height:38px;padding:4px 12px}
+    .title-tap .row-name{cursor:text}.title-edit{position:absolute;z-index:40;height:38px;min-height:0;margin-top:-19px;padding:4px 8px;font-size:16px;font-weight:600;border:2px solid var(--navy);border-radius:8px;box-shadow:0 4px 14px #1F3A5F33}.title-suggest{z-index:41}
+    @media (pointer:fine){.suggest-item{min-height:34px;padding:6px 12px}.suggest-name{font-size:15px}.suggest-sub{font-size:12px}}
+    .time-pop-close{border-color:transparent}.time-pop-error{color:var(--red);font-size:13px;margin-top:6px}.time-pop-error:empty{display:none}
+    #pickMove .editor-two{align-items:start}@media(max-width:600px){#pickMove .editor-two{grid-template-columns:1fr}}
+    /* 上のSectionの一覧：名前・見積・空きの書き出しを、どの行でも縦にそろえる（--e・--f は、いちばん長い数字の字数。renderBoard が入れる） */
+    .board{--l:28px}.board button{display:grid;grid-template-columns:minmax(0,1fr) calc(var(--l) + var(--e,4)*1ch - .5ch) calc(var(--l) + var(--f,5)*1ch - .8ch);column-gap:12px;font-variant-numeric:tabular-nums}
+    .board .board-num{display:flex;justify-content:space-between;align-items:baseline}
+    @media(max-width:900px){.board{--l:15px}.board button{column-gap:8px}}
+    @media(max-width:600px){.board{--l:11px}.board button{column-gap:4px}}
+    /* TaskChute Open　集計と一覧 */
+    :root{--paper:#F8F7F4;--soft:#EAE7E1;--panel:#F0EEE9;--current:#F1E9E6;--line:#DEDAD4;--hair:#E1DDD7;--aux:#5D5B59;--outline:#BEBBB5;--muted:#5D5B59;font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;font-weight:400}
+    .tile,.board,.section-row,.task-row,.task-row .task-line{box-shadow:none}
+    .wrap{padding-top:0}
+    .top{height:64px;margin:0;border-bottom:1px solid var(--hair)}
+    .mark{width:29px;height:29px;font-size:21px}
+    .brand{gap:9px}
+    .brand-short{font-weight:600;font-size:19px;letter-spacing:-.015em}
+    #refresh,.datebar button,.datebar input{border:0;background:transparent;padding:0 6px;font-size:13px;min-height:30px;font-weight:500}
+    #refresh{background:var(--soft);border-radius:20px;padding:0 14px}
+    .fixed-top{padding:0 0 10px}
+    .tiles{display:grid;grid-template-columns:1.05fr 1fr 1fr 1fr;padding:18px 0;gap:0}
+    .tile{border-radius:0;height:91px;background:transparent;gap:3px}
+    .tile+.tile{border-left:1px solid var(--hair)}
+    .tile-head,.tile-sub,.tile:nth-child(2) :is(.tile-head,.tile-sub){color:var(--aux);font-size:13px}
+    .tile-head svg{display:none}
+    .tile-value{font-weight:550;font-size:24px;line-height:1.4}
+    #eta{font-size:32px;line-height:1.05;letter-spacing:-.5px}
+    .gauge{height:auto;width:auto;display:flex;flex-direction:column;align-items:center}
+    .gauge svg{display:none}
+    .gauge:before{content:"タスク消化";font-size:13px;color:var(--aux)}
+    .gauge-text{position:static}
+    .gauge .tile-value{font-size:24px;line-height:1.6}
+    .board{background:var(--panel);border-radius:10px}
+    .fixed-top .board{margin:0;padding:9px 10px;gap:2px 20px}
+    .board button{color:var(--aux);font-size:13px;min-height:25px}
+    @media(min-width:601px) and (max-width:900px){.board{--l:18px}.board button{column-gap:6px}}
+    @media(min-width:901px){.board{--l:31px}}
+    @media(min-width:1024px){.board{--l:33px}.board button{font-size:14px}.board .board-num i{font-size:13px}}
+    .board button.now{background:var(--paper);box-shadow:none;color:var(--navy);font-weight:550}
+    .board button.now .board-name:before{content:"";width:6px;height:6px;vertical-align:2px;margin-right:6px;background:var(--pink);border-radius:50%;display:inline-block}
+    .board .board-num i{color:var(--aux)}
+    .list-columns,.row-number,.row-project,.row-fact,.row-fact-label,.row-chevron,.row-title .sub-mark:not(.on){color:var(--aux)}
+    .list-columns{font-size:15px;font-weight:450;border-color:var(--hair)}
+    .section-row{background:var(--soft);box-shadow:inset 3px 0 var(--navy);border:0;height:41px;margin:7px 0 3px;gap:15px;padding:0 9px 0 13px;color:var(--navy);font-size:14px}
+    .section-row .section-name{order:-1;font-size:16px;color:var(--navy);font-weight:600;letter-spacing:.04em}
+    .section-row .section-time{color:var(--navy)}
+    .section-row .section-bar{display:none}
+    .section-row .section-space{background:transparent}
+    .section-row button.quiet{background:transparent}
+    @media(max-width:600px){main .section-row{height:32px;margin:3px 0 1px;padding-left:9px;gap:5px}}
+    @media(max-width:359px){main .section-row{gap:3px;padding-right:2px}}
+    .task-line,.row-fact,.section-time,.section-num,.tile-value,.board-num,.tile-sub,.row-number{font-variant-numeric:tabular-nums}
+    .task-line{padding-inline:8px}
+    .task-row,.task-row:nth-child(even){border:0;background:var(--paper)}
+    .task-row .row-title{font-size:17px;font-weight:400;letter-spacing:.045em;line-height:1.55}
+    .task-row .row-fact{font-size:16px;font-variant-numeric:tabular-nums}
+    .row-number{font-size:14px}
+    .row-project{font-size:15px;letter-spacing:.02em}
+    .row-action .state-btn{height:26px;width:26px;color:var(--navy)}
+    .row-action .state-btn svg{width:17px;height:17px}
+    :root{--complete:#427D68}
+    .row-action .state-btn.done{background:#427D6812;box-shadow:inset 0 0 0 1px #427D6833;color:var(--complete)}
+    .task-row.done :is(.row-title,.row-duration){color:var(--aux);font-weight:400}
+    .task-row .row-title .sub-mark{background:transparent;font-weight:450;letter-spacing:0;font-size:12px;border:0}
+    .task-row .row-title .sub-mark.on{color:var(--navy);font-weight:550;background:var(--soft)}
+    .task-row.is-sub .task-line,.task-row.running .task-line{background:transparent;box-shadow:none}
+    .running>.task-line .row-action button{background:var(--pink);color:white}
+    .running>.task-line :is(.row-project,.row-fact,.row-number,.row-chevron){color:var(--aux)}
+    .task-row.running .row-title{font-weight:550}
+    .task-row.task-next{box-shadow:none}
+    .save-state:not(.waiting){color:var(--aux)}
+    .datebar{align-items:center;justify-content:center;margin:0;gap:3px}
+    .datebar button{font-size:22px;font-weight:400;line-height:1;min-width:32px}
+    .datebar #today{font-size:14px;font-weight:550;color:var(--navy)}
+    .datebar .date-typed input.date-text,.datebar>input{font-size:14px;width:131px;background:var(--soft);border-radius:8px;padding-left:9px}
+    .datebar .date-typed input.date-text{padding-right:30px}
+    @media(min-width:740px){.datebar{position:absolute;top:16px;left:50%;transform:translateX(-50%)}}
+    @media(max-width:739px){.datebar{margin:5px 0 0}}
+    @media(min-width:740px) and (max-width:970px){.save-state:not(.waiting){display:none}}
+    .top-right{max-width:calc(50% - 140px)}
+    .save-state{white-space:normal;line-height:1.25;text-align:right}
+    @media(max-width:739px){.top-right{max-width:50%}}
+    .task-tools{--add-width:9.3em;display:grid;grid-template-columns:var(--add-width) 1fr;gap:10px;align-items:start;margin:8px 0 10px;font-size:14px}
+    #addDetails{grid-area:1/1/2/-1;min-width:0;font-size:1rem}
+    #addDetails>summary,#pickStart{min-height:36px;display:flex;align-items:center;justify-content:center;font-size:14px;line-height:1.4;padding:6px 12px;font-weight:500;letter-spacing:.025em;border-radius:8px;cursor:pointer}
+    #addDetails>summary{width:var(--add-width);list-style:none;background:var(--navy);color:var(--paper)}
+    #addDetails>summary::-webkit-details-marker{display:none}
+    #pickStart{grid-area:1/2;justify-self:start;z-index:1;border:1px solid var(--outline);background:transparent;color:var(--navy)}
+    #addDetails[open]>summary,#addDetails>summary:hover{background:#304F72}
+    @media(hover:hover){#refresh:hover,#pickStart:hover,.datebar button:hover{background:var(--soft)}}
+    #addDetails>.add-form{margin:10px 0 2px;background:var(--panel)}
+    .section-row button{border:0;min-width:26px;padding:0 2px}
+    .row-action button.state-btn.pending{background:transparent;box-shadow:inset 0 0 0 1px var(--gray)}
+    .row-action button.state-btn:after{inset:-8px}
+    @media(hover:hover){.row-action button.state-btn.pending:hover{background:var(--soft);filter:none}}
+    .task-row.running{background:var(--paper);box-shadow:none}
+    .task-row:not(.running) .row-duration{color:var(--aux)}
+    .row-chevron{color:#787976}
+    .task-row .row-title .sub-mark:not(.on){color:var(--aux);box-shadow:inset 0 0 0 1px var(--line)}
+    @media(hover:hover) and (pointer:fine){.task-row:not(:hover):not(:focus-within):not([open]) .sub-mark:not(.on){opacity:0}}
+    @media(hover:hover){.task-row .row-title .sub-mark:hover{background:var(--soft)}}
+    .task-row.picked .task-line{background:var(--soft);box-shadow:inset 3px 0 var(--navy)}
+    .running .row-duration{color:var(--navy);font-weight:550;position:relative;display:inline-block}
+    .running .row-duration.timed:after{content:"";position:absolute;height:3px;bottom:-5px;right:0;width:48px;border-radius:2px;background:linear-gradient(to right,var(--pink) var(--percent),var(--line) var(--percent))}
+    .tiles{position:relative}
+    .tiles:after{content:"";height:3px;background:linear-gradient(90deg,var(--complete) var(--progress,0%),var(--soft) var(--progress,0%));position:absolute;left:0;right:0;bottom:5px;border-radius:4px}
+    .task-row.running .task-line{background:var(--current)}
+    .task-row.running .sub-mark.on{box-shadow:inset 0 0 0 1px var(--line)}
+    .task-row.running .task-line{border-radius:8px}
+    .task-row.running+.task-row.running{margin-top:3px}
+    @media(min-width:940px){.task-line{min-height:50px}}
+    @media(min-width:601px) and (max-width:809px){.list-columns,.task-line{grid-template-columns:21px var(--act) minmax(0,1fr) 69px 69px 60px 60px 12px}}
+    @media(max-width:939px){
+    .fixed-top .board{gap:2px 6px;padding:6px 4px}
+    .board button{font-size:12px}
+    .task-row .row-title{font-size:16px}
+    .list-columns,.row-project{font-size:14px}
+    .task-row .row-fact{font-size:15px}
+    }
+    @media(max-width:600px){
+    .top{height:50px}
+    .brand-short{font-size:15px}
+    #refresh{font-size:11px;padding:0 9px}
+    .tiles{padding:10px 0 13px}
+    .tile,.tiles .tile:nth-child(2){height:68px;gap:0}
+    .tile .tile-head,.tile .tile-sub,.tile:nth-child(2) :is(.tile-head,.tile-sub),.gauge:before{font-size:10px;line-height:15px}
+    .tile-value,.gauge .tile-value{font-size:15px}
+    #eta{font-size:20px;line-height:1.25}
+    .board button.now .board-name:before{display:none}
+    .fixed-top .board{gap:0 1px;padding:3px}
+    .section-row{height:36px;gap:6px;font-size:10px;padding-inline:5px}
+    .section-row .section-name{font-size:12px;letter-spacing:.015em}
+    .section-row .section-bar,.section-row .section-space{min-width:0}
+    .section-row .section-num{font-size:10px}
+    .task-line{padding-inline:5px;min-height:62px}
+    .task-row .row-title .sub-mark{line-height:1.4}
+    .task-row .row-title{font-size:16px}
+    .task-row .row-fact{font-size:13px}
+    .row-fact-label{font-size:12px}
+    .row-number{font-size:13px}
+    .running .row-duration.timed:after{width:28px;bottom:-3px;height:2px}
+    .board button,.board .board-num i{font-size:10px}
+    .task-tools{font-size:13px;gap:8px;margin:4px 0 10px}
+    #addDetails>summary,#pickStart{font-size:13px;padding:7px 10px;min-height:38px}
+    .row-action button.state-btn:after{inset:-7px -8px -3px}
+    }
+    @media(min-width:375px) and (max-width:600px){
+    .task-row .row-fact{font-size:14px}
+    .section-row,.section-row .section-num{font-size:11px}
+    .board button,.board .board-num i{font-size:11px}
+    .board{--l:14px}
+    }
+    @media(max-width:365px){
+    .brand-short{font-size:13px}
+    .section-row .section-name{letter-spacing:0}
+    .task-row .row-title{letter-spacing:.025em}
+    .board button{column-gap:2px;padding-inline:2px}
+    }
+    .task-row.running .task-line,.running>.task-line :is(.row-title,.row-duration){color:var(--navy)}
+    .running>.task-line .sub-mark:not(.on),.running>.task-line .row-fact-label{color:var(--aux)}
+    .task-row.running .task-line .sub-mark.on{background:var(--paper)}
+    /* ここから、ホーム画面のアプリ（PWA）だけの見た目 */
+    html{-webkit-text-size-adjust:100%}body{overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent;padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+    body.day-over #content{display:none}body.day-over #loading{display:block!important}
+    #linkBox{max-width:420px}#linkText{width:100%}#linkError:empty{display:none}
+    #netPill{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:19;padding:7px 14px;border-radius:18px;background:var(--navy);color:#F8F7F4;font-size:13px;line-height:1.4;white-space:nowrap;pointer-events:none;box-shadow:0 2px 10px rgba(31,58,95,.25)}#netPill.hidden,body.pick-on #netPill,body:has(:is(input,select):focus) #netPill{display:none}
+    body.typing .fixed-top{position:static}
+    /* iPhone は、打つたびに欄を画面の中ほどへ動かし、その下はキーボードになる。候補は欄の上に、いちばん近いものを下にして出す */
+    @media(pointer:coarse){#addForm .suggest{top:auto;bottom:calc(100% - 26px);display:flex;flex-direction:column-reverse;max-height:none}#addForm .suggest[hidden]{display:none}#addForm .suggest-item{min-height:40px;padding:7px 12px;flex:none}#addForm .suggest-item:last-child{border-bottom:1px solid var(--line)}#addForm .suggest-item:first-child{border-bottom:none}}
+  </style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top"><div class="brand"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="62%" height="62%" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3v9h9"/></svg></span><div><h1 class="brand-title"><span class="brand-short">TaskChute Open</span></h1></div></div><div class="top-right"><span id="saveState" class="save-state" aria-live="polite"></span><button id="refresh" class="quiet" type="button" hidden>更新</button></div></header>
+  <div id="notice" role="status" aria-live="polite" class="notice hidden"></div>
+  <div id="loading" class="loading">記録を読み込んでいます…</div>
+  <div id="content" class="hidden">
+    <div class="datebar"><button type="button" id="prev" aria-label="前の日">‹</button><input id="date" type="date" aria-label="表示する日付"><button type="button" id="next" aria-label="次の日">›</button><button type="button" id="today">今日</button></div>
+    <div id="fixedTop" class="fixed-top">
+    <section class="tiles" aria-label="この日の見通し">
+      <div class="tile"><div class="tile-head"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V9h14zM12 13h5v5h-5z"/></svg><span id="dateYear"></span></div><div class="tile-value" id="dateDay"></div><div class="tile-sub" id="dateWeek"></div></div>
+      <div class="tile"><div class="tile-head"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 11c1.49 0 2.87.47 4 1.26V8c0-1.11-.89-2-2-2h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h7.68c-.43-.91-.68-1.92-.68-3 0-3.87 3.13-7 7-7m-8-7h4v2h-4z"/><path d="M18 13c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5m1.65 7.35L17.5 18.2V15h1v2.79l1.85 1.85z"/></svg><span id="etaLabel">終了予定</span></div><div class="tile-value" id="eta">—</div><div class="tile-sub" id="clock"></div></div>
+      <div class="tile"><div class="gauge" id="gauge" role="img"><svg viewBox="0 0 124 84" aria-hidden="true"><path class="rail" d="M12.2 77.1A53 53 0 1 1 111.8 77.1"/><path class="fill" id="gaugeFill" pathLength="100" d="M12.2 77.1A53 53 0 1 1 111.8 77.1"/></svg><div class="gauge-text"><div class="tile-value" id="taskCount"></div><div class="tile-sub" id="taskLeft"></div></div></div></div>
+      <div class="tile"><div class="tile-head"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h13v5H3zM8 14h13v5H8z"/></svg><span>Sub</span></div><div class="tile-value" id="subCount"></div><div class="tile-sub"><span id="subPlan"></span><span id="subActual"></span></div></div>
+    </section>
+    <section id="board" class="board" aria-label="Sectionの一覧"></section>
+    </div>
+    <p id="overrun" class="overrun hidden"></p>
+    <div class="task-tools" role="group" aria-label="タスク操作">
+      <details class="add-details" id="addDetails"><summary>＋ タスクを追加</summary><form id="addForm" class="add-form"><div class="add-name"><label>タスク名<input id="newTitle" required maxlength="200" placeholder="例：今日の予定を確認する" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suggest"></label><div id="suggest" class="suggest" role="listbox" aria-label="過去のタスク" hidden></div></div><label>見積<input id="newEstimate" type="text" data-num="est" autocomplete="off" pattern="0*(\d{1,3}|1[0-3]\d\d|14[0-3]\d|1440)|([01]?\d|2[0-3]):[0-5]?\d?|24:0?0?" title="見積は、0:30 や 1:30 の形で入れてください（24:00まで）" placeholder="0:30" value="0:15" inputmode="decimal" required></label><div class="add-pair"><label>Section<select id="newSec"></select></label><label>Project<input id="newProject" list="projects" maxlength="200" autocomplete="off"></label></div><button class="primary" type="submit">追加する</button></form></details>
+      <button type="button" id="pickStart" class="quiet">マルチ編集モード</button>
+    </div>
+    <div class="list-columns" aria-hidden="true"><span>#</span><span></span><span>タスク</span><span>Project</span><span>見積</span><span>実績</span><span>開始</span><span>終了</span><span></span></div>
+    <div id="taskList"></div>
+    <details id="carryDetails"><summary id="carrySummary">前日までの未完了</summary><div id="carryList"></div></details>
+    <details id="routineDetails"><summary>ルーチン</summary><button type="button" id="routineNew" class="routine-new">＋ ルーチンを作る</button><div id="routineList"></div></details>
+    <details id="settingsDetails"><summary>設定</summary><form id="settingsForm" class="settings-form card" novalidate><label>日付が変わる時刻<input id="setDayStart" type="time" min="00:00" max="11:59"></label><h3>Section</h3><p class="caption" id="setSecNote"></p><div id="setSections"></div><button type="button" id="addSection" class="quiet">＋ Sectionを足す</button><p id="settingsMessage" role="alert" class="notice hidden"></p><div class="settings-save"><button type="submit" class="primary">設定を保存する</button></div></form></details>
+  </div>
+</main>
+<div id="pickBar" class="pick-bar hidden" role="region" aria-label="マルチ編集モード"><div class="pick-in"><strong id="pickCount" aria-live="polite"></strong><span id="pickNote" class="pick-note"></span><div id="pickActions" class="pick-actions"></div></div></div>
+<div id="netPill" class="hidden" role="status"></div>
+<datalist id="projects"></datalist>
+<dialog id="linkBox" aria-labelledby="linkHeading"><form id="linkForm" novalidate><h2 id="linkHeading">シートにつなぐ</h2><label>つなぐ住所<input id="linkText" type="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://script.google.com/…"></label><p id="linkError" class="notice" role="alert"></p><div class="dialog-actions"><button class="primary" type="submit">つなぐ</button></div></form></dialog>
+<dialog id="pickMove" aria-labelledby="pickMoveHeading"><form id="pickMoveForm" novalidate><h2 id="pickMoveHeading">移動</h2><div class="editor-two"><label>Section<select id="pickMoveSec"></select></label><label>日付<input id="pickMoveDate" type="date" required></label></div><p class="caption" id="pickMoveNote"></p><div id="pickMoveError" class="notice hidden" role="alert"></div><div class="dialog-actions"><button id="cancelPickMove" type="button">閉じる</button><button class="primary" type="submit">移動する</button></div></form></dialog>
+<dialog id="editor" aria-labelledby="editorTitle"><form id="editForm"><h2 id="editorTitle">タスクと記録を修正</h2><div class="editor-grid"><label>タスク名<input id="editTitle" required maxlength="200"></label><label>見積<input id="editEstimate" type="text" data-num="est" autocomplete="off" pattern="0*(\d{1,3}|1[0-3]\d\d|14[0-3]\d|1440)|([01]?\d|2[0-3]):[0-5]?\d?|24:0?0?" title="見積は、0:30 や 1:30 の形で入れてください（24:00まで）" placeholder="0:30" inputmode="decimal" required></label><div class="editor-two"><label>Section<select id="editSec"></select></label><label>Project<input id="editProject" list="projects" maxlength="200" autocomplete="off"></label></div><div class="editor-two editor-times"><div><label>開始<input id="editStart" type="datetime-local"></label><div id="startPicks" class="time-picks"></div></div><div><label>終了<input id="editEnd" type="datetime-local"></label><div id="endPicks" class="time-picks"></div></div></div><div class="editor-two"><label>日付<input id="editDate" type="date" required></label><label>評価<input id="editEval" maxlength="200" autocomplete="off"></label></div><label class="editor-wide editor-check"><input id="editPara" type="checkbox">Sub（Mainを止めずに、別に進める）</label></div><p id="editHint" class="caption"></p><div id="editError" role="alert" class="notice hidden"></div><div class="dialog-actions"><button id="cancelEdit" type="button">閉じる</button><button class="primary" type="submit">保存する</button></div></form></dialog>
+<dialog id="routineEditor" aria-labelledby="routineEditorHeading"><form id="routineEditForm" novalidate><h2 id="routineEditorHeading">ルーチンを直す</h2><p id="routineEditSource" class="routine-origin hidden"></p><div class="editor-grid routine-edit-names"><label>名前<input id="routineEditTitle" required maxlength="200" autocomplete="off" placeholder="例：1日の振り返り"></label><div class="editor-two"><label>Section<select id="routineEditSec"></select></label><label>Project<input id="routineEditProject" list="projects" maxlength="200" autocomplete="off"></label></div></div><div class="editor-grid routine-edit-grid routine-start"><label>見積<input id="routineEditEstimate" type="text" data-num="est" autocomplete="off" pattern="0*(\d{1,3}|1[0-3]\d\d|14[0-3]\d|1440)|([01]?\d|2[0-3]):[0-5]?\d?|24:0?0?" title="見積は、0:30 や 1:30 の形で入れてください（24:00まで）" placeholder="0:30" inputmode="decimal" required></label><label>入れ方<select id="routineEditKind"><option value="days">曜日で決める</option><option value="every">何日ごとで決める</option></select></label></div><div id="routineEditDays" class="days routine-start"></div><div id="routineEditEvery" class="editor-grid routine-edit-grid routine-start"><label id="routineEditNBox">何日ごと<input id="routineEditN" type="text" data-num autocomplete="off" inputmode="numeric"></label><label><span id="routineEditFromLabel">次に入れる日</span><input id="routineEditFrom" type="date"></label></div><div id="routineEditError" class="notice hidden" role="alert"></div><div class="dialog-actions"><button id="cancelRoutineEdit" type="button">閉じる</button><button id="routineEditSave" class="primary" type="submit">保存する</button></div></form></dialog>
+<script>
+  // シートと同じ計算（Code.gs の関数を、TFG.gs がここに入れる）
+  var MIN = 60000, DAY = 86400000;
+function hm(minutes) {
+  var m = Math.max(0, Math.round(minutes || 0));
+  return Math.floor(m / 60) + ':' + ('0' + (m % 60)).slice(-2);
+}
+function signedHm(minutes) {
+  var m = Math.trunc(minutes);
+  return (m < 0 ? '-' : '') + hm(Math.abs(m));
+}
+function estText(minutes) {
+  var m = Math.max(0, Math.round(minutes || 0));
+  return m < 60 ? m + 'm' : Math.floor(m / 60) + 'h' + ('0' + (m % 60)).slice(-2) + 'm';
+}
+function sectionAt(ms, dayKey, times, tz) {
+  var m = Math.floor((ms - makeDateTime(dayKey, 0, 0, tz).getTime()) / MIN);
+  for (var i = 0; i < times.length; i++) {
+    var w = sectionWindow_(times[i]);
+    if (w[0] <= m && m < w[1]) return times[i][0];
+  }
+  return null;
+}
+function sectionWindow_(t) {
+  var a = t[1], b = t[2];
+  if (a < dayStartMin()) a += 1440;      // 日付が変わる時刻より前のSectionは、次の日の時刻
+  while (b <= a) b += 1440;
+  return [a, b];
+}
+function sectionBoard(rows, times, viewKey, nowMs, tz) {
+  var day0 = makeDateTime(viewKey, 0, 0, tz).getTime();
+  var mine = rows.filter(function (r) { return r.hasTask && r.dateKey === viewKey; });
+  var out = times.map(function (t) { return { sec: t[0], win: sectionWindow_(t) }; });
+  mine.forEach(function (r) {
+    if (r.sec !== '' && !out.some(function (o) { return o.sec === r.sec; })) out.push({ sec: r.sec, win: null });
+  });
+  return out.map(function (o) {
+    var list = mine.filter(function (r) { return r.sec === o.sec; });
+    var left = sectionLeft(list, nowMs);
+    var free = null, over = false;
+    if (o.win) {
+      var from = Math.max(day0 + o.win[0] * MIN, nowMs), to = day0 + o.win[1] * MIN;
+      free = Math.max(0, (to - from) / MIN) - left;
+      over = to <= nowMs && left <= 0;      // 時間が過ぎて、残っているタスクもない
+    }
+    return { sec: o.sec, est: list.reduce(function (a, r) { return a + r.est; }, 0), left: left, free: free, over: over };
+  });
+}
+function sectionLeft(list, nowMs) {
+  return (laneTimes(list, nowMs).finish - nowMs) / MIN;
+}
+function laneTimes(list, nowMs) {
+  var main = nowMs, sub = nowMs, mainFrom = nowMs, found = false, ends = [];
+  list.forEach(function (r, i) {
+    ends[i] = null;
+    if (r.startMs === null || r.endMs !== null) return;
+    ends[i] = Math.max(r.startMs + r.est * MIN, nowMs);
+    if (r.para || found) sub = Math.max(sub, ends[i]);
+    else { found = true; main = ends[i]; }
+  });
+  list.forEach(function (r, i) {
+    if (r.startMs !== null || r.endMs !== null) return;
+    if (r.para) {
+      sub = ends[i] = Math.max(sub, mainFrom) + r.est * MIN;
+    } else {
+      mainFrom = main;
+      main = ends[i] = main + r.est * MIN;
+    }
+  });
+  return { ends: ends, finish: Math.max(main, sub) };
+}
+function startMovePlan(rows, i, secNow) {
+  var me = rows[i];
+  if (!me || !me.hasTask || me.startMs === null || !me.dateKey) return null;
+  var end = i + 1;
+  var mine = function (k) { return k >= i && k < end; };
+  var first = -1, after = -1, todo = -1, head = -1, k;
+  for (k = 0; k < rows.length; k++) {
+    if (mine(k) || rows[k].dateKey !== me.dateKey) continue;
+    if (rows[k].head) { if (secNow && rows[k].sec === secNow) head = k; continue; }
+    if (!rows[k].hasTask) continue;
+    if (first < 0) first = k;
+    if (rows[k].startMs !== null && rows[k].startMs <= me.startMs) after = k;
+  }
+  for (k = after + 1; k < rows.length && todo < 0; k++) {
+    if (!mine(k) && rows[k].hasTask && rows[k].dateKey === me.dateKey && rows[k].startMs === null) todo = k;
+  }
+  var aSec = after >= 0 ? rows[after].sec : null;
+  var tSec = todo >= 0 ? rows[todo].sec : null;
+  var sec, dest;
+  if (secNow && aSec === secNow) {
+    sec = secNow; dest = after + 1;
+  } else if (secNow && head > after) {
+    sec = secNow; dest = head + 1;                    // 見出しのすぐ下
+  } else if (secNow && head < 0 && (after < 0 || tSec === null || tSec !== aSec)) {
+    sec = secNow;                                      // いまのSectionの見出しがまだない：あいだに新しくつくる
+    dest = after >= 0 ? after + 1 : firstOfDay_(rows, me.dateKey, first < 0 ? i : first);
+  } else if (after >= 0 && (tSec === null || tSec === aSec)) {
+    sec = aSec; dest = after + 1;
+  } else if (todo >= 0) {
+    sec = tSec; dest = todo;                           // まだのタスクのいちばん上（見出しの下）
+  } else {
+    sec = me.sec; dest = i;
+  }
+  if (dest >= i && dest <= end) dest = null;           // もう、そこにある
+  if (sec === '' || sec === undefined) sec = null;
+  var same = sec === null;
+  if (!same) {
+    same = true;
+    for (k = i; k < end; k++) if (rows[k].sec !== sec) same = false;
+  }
+  if (dest === null && same) return null;
+  return { from: i, count: end - i, dest: dest, sec: same ? null : sec };
+}
+function firstOfDay_(rows, dayKey, k) {
+  while (k > 0 && rows[k - 1].dateKey === dayKey) k--;
+  return k;
+}
+function computeForecast(rows, nowMs, todayKey) {
+  var actuals = [];
+  var forecasts = [];
+  var total = 0, done = 0, leftEst = 0, doneCount = 0;
+  var todayIdx = [];
+
+  rows.forEach(function (r, i) {
+    actuals[i] = (r.startMs !== null && r.endMs !== null) ? Math.round((r.endMs - r.startMs) / MIN) : '';
+    forecasts[i] = '';
+    if (r.hasTask && r.dateKey === todayKey) todayIdx.push(i);
+  });
+
+  todayIdx.forEach(function (i) {
+    var r = rows[i];
+    total += r.est;
+    if (r.endMs !== null) { done += r.est; doneCount++; } else leftEst += r.est;
+  });
+  var lanes = laneTimes(todayIdx.map(function (i) { return rows[i]; }), nowMs);
+  todayIdx.forEach(function (i, k) { if (lanes.ends[k] !== null) forecasts[i] = lanes.ends[k]; });
+
+  var finishMs = leftEst > 0 ? lanes.finish : null;
+  return {
+    actuals: actuals,
+    forecasts: forecasts,
+    total: total,
+    done: done,
+    left: finishMs === null ? 0 : (finishMs - nowMs) / MIN,
+    finishMs: finishMs,
+    count: todayIdx.length,
+    doneCount: doneCount
+  };
+}
+function tfgRoutineOn_(r, day) {
+  if (!r.on || r.from > day) return false;
+  var at = Date.parse(day + 'T12:00:00Z');
+  if (r.every) return Math.round((at - Date.parse(r.from + 'T12:00:00Z')) / DAY) % r.every === 0;
+  return r.days.indexOf(new Date(at).getUTCDay()) >= 0;
+}
+function tfgCarrySec_(day, nowMs, times, tz) {
+  var cur = sectionAt(nowMs, day, times, tz), best = null;
+  if (cur !== null) return cur;
+  var m = (nowMs - makeDateTime(day, 0, 0, tz).getTime()) / MIN;
+  times.forEach(function (t) {
+    var a = sectionWindow_(t)[0];
+    if (a > m && (best === null || a < best)) { best = a; cur = t[0]; }
+  });
+  return cur;
+}
+function tfgOver_(sec, day, nowMs, times, tz) {
+  var cur = tfgCarrySec_(day, nowMs, times, tz);
+  if (cur === null) return false;
+  var from = function (name) {
+    for (var i = 0; i < times.length; i++) if (times[i][0] === name) return sectionWindow_(times[i])[0];
+    return null;
+  };
+  return from(sec) !== null && from(sec) < from(cur);
+}
+function tfgCarryPlan_(rows, day, nowMs, times, tz) {
+  var cur = tfgCarrySec_(day, nowMs, times, tz), sec = rows.map(function (r) { return r.sec; }), move = [], rest = [];
+  var today = function (i) { return rows[i].dateKey === day; }, began = function (i) { return rows[i].startMs !== null; };
+  rows.forEach(function (r, i) {
+    var go = cur !== null && today(i) && !began(i) && tfgOver_(r.sec, day, nowMs, times, tz);
+    (go ? move : rest).push(i);
+  });
+  var order = rest;
+  if (move.length) {
+    var started = -1, first = -1, above = -1;
+    rest.forEach(function (i, k) {
+      if (!today(i)) return;
+      if (sec[i] === cur) {
+        if (first < 0) first = k;
+        if (began(i)) started = k;
+      } else if (tfgOver_(sec[i], day, nowMs, times, tz)) above = k;
+    });
+    var at = started >= 0 ? started + 1 : first >= 0 ? first : above >= 0 ? above + 1 : rest.filter(function (i) { return i < move[0]; }).length;
+    order = rest.slice(0, at).concat(move, rest.slice(at));
+    move.forEach(function (i) { sec[i] = cur; });
+  }
+  // まだのタスクより下にある、始めたタスク。時刻のないSectionのまだのタスクは、TCC2 でもいちばん上に出るので、数えない
+  var rank = function (name) {
+    for (var n = 0; n < times.length; n++) if (times[n][0] === name) return sectionWindow_(times[n])[0];
+    return null;
+  };
+  var todo = false, low = order.filter(function (i) {
+    if (!today(i)) return false;
+    if (!began(i)) { if (!times.length || rank(sec[i]) !== null) todo = true; return false; }
+    return todo;
+  }).sort(function (a, b) { return rows[a].startMs - rows[b].startMs || a - b; });
+  low.forEach(function (i) {
+    order = order.filter(function (o) { return o !== i; });
+    var p = -1, q = -1;
+    order.forEach(function (o, k) {
+      if (!today(o)) return;
+      if (q < 0) q = k;
+      if (began(o) && rows[o].startMs <= rows[i].startMs) p = k;
+    });
+    if (p >= 0) q = p + 1 < order.length && today(order[p + 1]) ? p + 1 : -1;
+    var ps = p >= 0 ? sec[order[p]] : null, qs = q >= 0 ? sec[order[q]] : null, s = sectionAt(rows[i].startMs, day, times, tz);
+    // 上とも下ともちがうSectionは、時刻の順にあいだに入り、ほかの所にないときだけ（同じ見出しが2つ出ないように）
+    var fits = s !== null && (s === ps || s === qs || (ps === null || rank(ps) < rank(s)) && (qs === null || rank(qs) > rank(s)) &&
+      !order.some(function (o) { return today(o) && sec[o] === s; }));
+    if (fits) sec[i] = s;
+    else if (ps !== null || qs !== null) sec[i] = ps !== null ? ps : qs;
+    order.splice(p >= 0 ? p + 1 : q >= 0 ? q : order.length, 0, i);
+  });
+  if (!move.length && !low.length) return null;
+  var secs = [];
+  sec.forEach(function (s, i) { if (s !== rows[i].sec) secs.push([i, s]); });
+  return { secs: secs, order: order };
+}
+function tfgSectionPlan_(list, old, dayStart) {
+  var after = function (o) { return (o.start - dayStart + 1440) % 1440; };
+  var rows = list.map(function (o) {
+    var blank = o.start === null || o.start === undefined || o.start === '';
+    return { name: String(o.name || '').trim(), start: blank ? -1 : Number(o.start), was: String(o.was || '') };
+  });
+  if (!rows.length) return { error: 'Sectionを1つ以上入れてください。' };
+  if (rows.length > 24) return { error: 'Sectionは24個までです。' };
+  for (var i = 0; i < rows.length; i++) {
+    var name = rows[i].name, m = rows[i].start;
+    if (!name) return { error: 'Sectionの名前を入れてください。' };
+    if (name.length > 40) return { error: 'Sectionの名前は、40字までにしてください。' };
+    // シートに書いたとき、式・数字・日付にかわってしまう名前
+    if (/^[=+\-@'#]/.test(name) || (/[\d０-９]/.test(name) && /^[\d０-９\s.,:：\/\-年月日時分秒午前後]+$/.test(name))) {
+      return { error: '「' + name + '」は、Sectionの名前に使えません。数字や日付だけでない名前にしてください。' };
+    }
+    if (m !== Math.floor(m) || m < 0 || m >= 1440) return { error: '「' + name + '」の始まる時刻を入れてください。' };
+    if (rows.some(function (o, k) { return k < i && o.name === name; })) return { error: '「' + name + '」が2つあります。ちがう名前にしてください。' };
+  }
+  rows.sort(function (a, b) { return after(a) - after(b); });
+  rows[0].start = dayStart;
+  for (var j = 1; j < rows.length; j++) {
+    if (rows[j].start === rows[j - 1].start) return { error: '「' + rows[j - 1].name + '」と「' + rows[j].name + '」が、同じ時刻から始まっています。' };
+  }
+  var moves = [];
+  var kept = function (o) { return o && rows.filter(function (r) { return r.was === o[0]; })[0]; };
+  old.forEach(function (o, k) {
+    var row = kept(o);
+    if (row) {
+      if (row.name !== o[0]) moves.push({ was: o[0], name: row.name, gone: false });
+      return;
+    }
+    if (rows.some(function (r) { return r.name === o[0]; })) return;      // 消して、同じ名前で足しなおした
+    for (var up = k - 1; up >= 0 && !row; up--) row = kept(old[up]);
+    for (var down = k + 1; down < old.length && !row; down++) row = kept(old[down]);
+    if (row) moves.push({ was: o[0], name: row.name, gone: true });
+  });
+  return { times: rows.map(function (r, k) { return [r.name, r.start, rows[(k + 1) % rows.length].start]; }), moves: moves };
+}
+function tfgMovedSec_(moves, sec, live) {
+  var m = moves.filter(function (o) { return o.was === sec && (live || !o.gone); })[0];
+  return m ? m.name : sec;
+}
+function tfgSubs_(list, main, subs) {
+  var add = subs.filter(function (n, i) { return n !== '' && n !== main && subs.indexOf(n) === i; });
+  var out = list.filter(function (n) { return n !== main && add.indexOf(n) < 0; }).concat(add);
+  while (JSON.stringify(out).length > 2500) out.shift();
+  return out;
+}
+</script>
+<script>
+// TaskChute Open の画面を、ホーム画面のアプリ（PWA）として動かすための部品。
+// Index.html の画面はそのまま使い、Googleとのやりとり（google.script.run）だけを、ここで置きかえる。
+const PWA = (() => {
+  'use strict';
+  const LINK = 'tco-link', KEEP = 'tco-keep', PAST = 'tco-past';
+  const LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);      // 手元の試験のときだけ、手元の受け口につなげる
+  const read = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
+  const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } };
+
+  // ---- つなぎ先（受け口の住所と合言葉） ----
+  // 「https://script.google.com/macros/s/…/exec?k=合言葉」の形。リンクで渡すときは、# のうしろに「…~合言葉」と付ける
+  const okUrl = u => /^https:\/\/script\.google\.com\/macros\/s\/[\w-]{20,}\/exec$/.test(u) || (LOCAL && /^http:\/\/(localhost|127\.0\.0\.1):\d+\/exec$/.test(u));
+  function parseLink(text) {
+    const s = String(text || '').trim();
+    let m = /^(https?:\/\/[^?#\s]+)\?k=([\w-]{8,})$/.exec(s);
+    if (m && okUrl(m[1])) return { u: m[1], k: m[2] };
+    m = /#([\w-]{20,})~([\w-]{8,})$/.exec(s);
+    if (m) return { u: 'https://script.google.com/macros/s/' + m[1] + '/exec', k: m[2] };
+    m = LOCAL && /#local(\d+)~([\w-]{8,})$/.exec(s);
+    return m ? { u: 'http://' + location.hostname + ':' + m[1] + '/exec', k: m[2] } : null;
+  }
+  const same = (a, b) => !!a && !!b && a.u === b.u && a.k === b.k;
+  let link = read(LINK);
+  if (!link || !okUrl(link.u) || !link.k) link = null;
+  const given = parseLink(location.hash);
+  if (given && !same(given, link) && (!link || confirm('つなぎ先を、このリンクのものに変えますか？'))) setLink(given);
+  function setLink(v) {
+    if (!same(v, link)) [KEEP, PAST, 'tfg-queue'].forEach(k => { try { localStorage.removeItem(k); } catch (e) { /* 残せないブラウザ */ } });      // 前のつなぎ先の記録を、別のシートへ送らない
+    link = v; write(LINK, v);
+  }
+
+  // ---- Googleとのやりとり ----
+  async function post(kind, text, ms) {
+    if (!link) throw new Error('まだつないでいません。');
+    const stop = new AbortController(), timer = setTimeout(() => stop.abort(), ms);
+    let body;
+    try {
+      // text/plain で送ると、前もっての問い合わせ（GASは答えられない）がいらない。Googleのログインは使わない
+      const res = await fetch(link.u, { method: 'POST', credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ pwa: kind, k: link.k, req: text }), signal: stop.signal });
+      body = await res.text();
+    } catch (e) {
+      throw new Error(stop.signal.aborted ? '返事がありません。' : 'つながりませんでした。');
+    } finally { clearTimeout(timer); }
+    let v;
+    try { v = JSON.parse(body); } catch (e) { throw new Error('Googleの返事が読めませんでした。'); }
+    if (v.pwa === 'key') { askLink('合言葉がちがうので、つながりません。'); throw new Error('合言葉がちがいます。'); }
+    if (v.pwa === 'error') throw new Error(v.error);
+    return body;
+  }
+  window.google = { script: { get run() {
+    let ok = () => {}, ng = () => {};
+    const send = (kind, ms) => text => { post(kind, text, ms).then(v => ok(v), e => ng(e)); };
+    const o = { withSuccessHandler(f) { ok = f; return o; }, withFailureHandler(f) { ng = f; return o; }, tfgCall: send('call', 58000), tfgSync: send('sync', 28000) };
+    return o;
+  } } };
+
+  // ---- 最後に見た今日の一覧を残す（開いてすぐ出すため・電波のない所でも使うため） ----
+  const dayNow = (state, offset) => new Date(Date.now() + offset - state.dayStart * 60000 + 9 * 3600000).toISOString().slice(0, 10);
+  let lastOffset = 0;
+  function keep(asked, got) {
+    lastOffset = got.state.now - Date.now();
+    if (!asked && got.state.date === got.state.today) write(KEEP, { state: got.state, offset: lastOffset });
+    if (got.past) write(PAST, got.past);
+  }
+  function kept() {
+    const v = read(KEEP);
+    if (!link || !v || !v.state || !Array.isArray(v.state.tasks) || dayNow(v.state, v.offset || 0) !== v.state.today) return null;      // きのうの一覧は出さない
+    lastOffset = v.offset || 0;
+    return { state: v.state, offset: lastOffset, past: read(PAST) };
+  }
+  /** 開いたままで日が変わったら、新しい日の分が届くまで、きのうの一覧をかくす（まちがえて、きのうの分を始めないように） */
+  function cover(base) {
+    const old = !!base && dayNow(base, lastOffset) !== base.today;
+    document.body.classList.toggle('day-over', old);
+    if (old) document.getElementById('loading').textContent = navigator.onLine ? '今日の分を読み込んでいます…' : '電波がありません。つながったら、今日の分を読み込みます。';
+  }
+
+  function pill(left, failures) {
+    const p = document.getElementById('netPill'), off = !navigator.onLine;
+    p.classList.toggle('hidden', !(off || failures > (left ? 0 : 1)));
+    p.textContent = (off ? '電波がありません' : 'つながりません') + (left ? '　まだ送っていない操作 ' + left + '件' : '');
+  }
+
+  // ---- つなぐ画面 ----
+  function askLink(message) {
+    const d = document.getElementById('linkBox');
+    document.getElementById('linkError').textContent = message || '';
+    if (!d.open) d.showModal();
+  }
+  function start() {
+    document.getElementById('linkForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const v = parseLink(document.getElementById('linkText').value);
+      if (!v) { document.getElementById('linkError').textContent = 'この住所では、つなげません。もう一度コピーしてください。'; return; }
+      setLink(v); location.hash = ''; location.reload();
+    });
+    document.getElementById('linkBox').addEventListener('cancel', e => { if (!link) e.preventDefault(); });
+    if (!link) askLink();
+    if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+    if (!('serviceWorker' in navigator)) return;
+    // 新しい版が届いたら、次にアプリへもどってきたときに、自分で入れかわる
+    const had = !!navigator.serviceWorker.controller;
+    let fresh = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => { if (had) fresh = true; });
+    navigator.serviceWorker.register('sw.js').then(reg => {
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) return;
+        if (fresh && !document.querySelector('dialog[open]') && !(document.activeElement && /^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement.tagName))) { location.reload(); return; }
+        reg.update().catch(() => {});
+      });
+    }).catch(() => {});
+  }
+  return { get key() { return link ? link.k : ''; }, get linked() { return !!link; }, pastOld: true, keep, kept, cover, pill, start };
+})();
+</script>
+<script>
+  'use strict';
+  const KEY = PWA.key, TZ = 'Asia/Tokyo';
+  let base = null;                 // シートから最後に受けとった中身
+  let state = null;                // それに、まだ送っていない操作を当てたもの（画面に出すもの）
+  let queue = loadQueue();         // まだ送っていない操作。画面を閉じても残す
+  let sending = false, wantGet = false, failures = 0, retryTimer = 0;
+  let offset = 0, selectedDate = '', editing = null, dragging = null, pressing = false, drawLater = false;
+  let picking = false;             // 「マルチ編集モード」のあいだか
+  const picked = new Set();        // 選んだタスク（keyOf）
+  const cache = {};                // 日付 → その日の中身（前の日・次の日をすぐ出すため）
+  let past = null;                 // 予測変換に出す過去のタスク。画面を開いたときに1回だけ受けとる
+  const $ = id => document.getElementById(id);
+  const names = ['日','月','火','水','木','金','土'];
+  const statusNames = { pending:'未着手', running:'実行中', done:'完了' };
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+  const button = (text, fn, cls='') => { const b=el('button',cls,text); b.type='button'; b.addEventListener('click',fn); return b; };
+  // 一覧の記号。字（▷□レ）だと機種で形や色が変わるので、絵で描く
+  const STATE_ICONS = { pending:'M8 5v14l11-7z', running:'M6 6h12v12H6z', done:'M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z' };
+  const stateIcon = st => {
+    const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),path=document.createElementNS(ns,'path');
+    svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');path.setAttribute('d',STATE_ICONS[st]);svg.append(path);return svg;
+  };
+  const now = () => Date.now() + offset;
+  const pad = n => String(n).padStart(2,'0');
+
+  // ---- 数字の欄：かな入力のままの「３０」や「１０：０５」も、半角に直して受け取る ----
+  // JISのかな入力で数字のキーを押したときの字（ぬふあうえおやゆよわ）も、そのキーの数字にする
+  const KANA_NUM={'ぬ':1,'ふ':2,'あ':3,'ぁ':3,'う':4,'ぅ':4,'え':5,'ぇ':5,'お':6,'ぉ':6,'や':7,'ゃ':7,'ゆ':8,'ゅ':8,'よ':9,'ょ':9,'わ':0,'を':0,'け':':'};
+  const foldKana = s => String(s).normalize('NFKC').replace(/[ぬふあぁうぅえぇおぉやゃゆゅよょわをけ]/g,c=>KANA_NUM[c]);
+  /** 日付つきの時刻の字（「12月21日 23時30分」も「12/21 23:30」にする） */
+  const foldStamp = s => foldKana(s).replace(/[年月]/g,'/').replace(/日/g,' ').replace(/時/g,':').replace(/分/g,'').replace(/\s+/g,' ').replace(/^ /,'');
+  const foldNum = s => foldKana(s).replace(/時間?/g,':').replace(/[分\s]/g,'');
+  /** 見積の字。iPhone の数字のキーボードには「:」がないので、「.」も「:」にする */
+  const foldEst = s => foldNum(s).replace(/[.。、]/g,':');
+  /** 分の数にする。「1:30」でも、分だけの「90」でもよい。読めないときは NaN */
+  const minutesOf = s => {const v=foldEst(s),m=/^(\d{1,2}):(\d{0,2})$/.exec(v),n=m?Number(m[2])<60?Number(m[1])*60+Number(m[2]):NaN:/^\d+$/.test(v)?Number(v):NaN;return n<=1440?n:NaN;};
+  const minOf = id => minutesOf($(id).value);
+  /** 時刻の字を「10:05」の形にする。「1005」「10:5」「10時5分」「10時」もよい。読めないときは空 */
+  const clockOf = s => {const m=/^(\d{1,2}):(\d{0,2})$/.exec(foldNum(s))||/^(\d{1,2})(\d{2})$/.exec(foldNum(s));return m&&m[1]<24&&m[2]<60?pad(m[1])+':'+pad(m[2]):'';};
+  const fixNum = e => {const i=e.target;if(!i.matches||!i.matches('[data-num]')||e.isComposing)return;const v=({stamp:foldStamp,est:foldEst}[i.dataset.num]||foldNum)(i.value);if(v!==i.value)i.value=v;};
+  document.addEventListener('input',fixNum);document.addEventListener('compositionend',fixNum);
+  // 見積は、一覧と同じ「1:30」の形で出す。分だけで打っても、欄を離れるとその形になる
+  document.addEventListener('change',e=>{const i=e.target;if(!i.matches||!i.matches('[data-num=est]'))return;const n=minutesOf(i.value);if(!Number.isNaN(n))i.value=hm(n);});
+
+  // ---- 時刻 ----
+  const dayMs = key => Date.parse(key+'T00:00:00+09:00');
+  function makeDateTime(key,h,m) { return new Date(dayMs(key)+(h*60+m)*MIN); }
+  function dayStartMin() { return state ? state.dayStart : 0; }
+  const jpDate = ms => new Date(ms+9*3600000).toISOString().slice(0,10);
+  const shiftKey = (key,n) => jpDate(dayMs(key)+n*DAY);
+  const timeText = ms => new Date(ms+9*3600000).toISOString().slice(11,16);
+  // 夜中をすぎても「翌」はつけない。2日以上はなれているときだけ、日付をつける
+  const stampText = (ms,day) => ms == null ? '—' : (jpDate(ms)===day||jpDate(ms)===shiftKey(day,1)?'':jpDate(ms).slice(5).replace('-','/')+' ')+timeText(ms);
+  const localValue = ms => ms == null ? '' : new Date(ms+9*3600000).toISOString().slice(0,16);
+  const fromLocal = text => text ? Date.parse(text+':00+09:00') : null;
+  const duration = ms => { const n=Math.floor(ms/60000); return n>=60 ? Math.floor(n/60)+'時間'+(n%60 ? n%60+'分':'') : n+'分'; };
+  const actualDuration = ms => { const seconds=Math.floor(ms/1000); return seconds<60?seconds+'秒':duration(ms)+(seconds%60?' '+seconds%60+'秒':''); };
+  // 一覧の見積・実績は「0:19」の形。実績の秒は切り捨て
+  const actualHm = ms => hm(Math.floor(ms/MIN));
+  const estimateText = t => t.estimate === 0 ? '未設定' : duration(t.estimate*60000);
+
+  // ---- タスク ----
+  const stateOf = t => t.start == null ? 'pending' : t.end == null ? 'running' : 'done';
+  const elapsed = (t, time=now()) => t.start == null ? 0 : Math.max(0,(t.end == null ? time : t.end)-t.start);
+  const keyOf = t => t.date+'|'+t.id;
+  const today = () => state.today;
+  /** 実行中のタスク。いちばん上がMain（Subでないもののうち、先に始めたもの。一覧の「Sub」でSubにした名前は、あとにまわす） */
+  const runningTasks = () => {
+    const list=state.tasks.filter(t=>stateOf(t)==='running'),main=list.find(t=>!t.para&&!state.subs.includes(t.title))||list.find(t=>!t.para)||list[0];
+    return main?[main,...list.filter(t=>t!==main)]:list;
+  };
+  /** Subか。2つ以上を実行中なら、Mainの1つのほかは、みなSub */
+  const isSub = (t,run=runningTasks()) => run.length>1&&run.includes(t)?t!==run[0]:t.para;
+  /**
+   * 上の「Sub」の数に入れるか。終わったタスクは、Subの印がなくても、ほかのタスクと同時に動かしていて
+   * Mainでなかったものは入れる（実行中は「Sub」と出ていたのに、終わったとたんに数から消えるのをふせぐ）。1分に満たない重なりは数えない
+   */
+  const countsAsSub = t => {
+    if(stateOf(t)!=='done'||t.para)return isSub(t);
+    const named=x=>x.para||state.subs.includes(x.title),time=now();
+    const beside=state.tasks.filter(x=>x!==t&&x.start!=null&&Math.min(x.end??time,t.end)-Math.max(x.start,t.start)>=MIN&&!named(x));
+    return beside.length>0&&(named(t)||beside.some(x=>x.start<t.start));
+  };
+  const mine = () => state.tasks.filter(t=>t.date===state.date);          // この日のタスク（前の日から続いたものをのぞく）
+  const firstPending = () => mine().find(t=>stateOf(t)==='pending');
+  // 一覧に出す順：実行中のタスクは、終わったタスクのすぐ下（まだのタスクのすぐ上）に、着手した順でまとめる。
+  // 変えるのは画面だけ。記録の順（着手した順）はそのままなので、終わると、着手した順の場所にもどる。
+  // まだのタスクは、シートの並びがどうなっていても、始めたタスクの下に出す
+  const isRunning = t => stateOf(t)==='running';
+  const lastStarted = () => state.tasks.filter(t=>t.start!=null).pop();
+  const lined = () => [...state.tasks.filter(t=>t.start!=null),...state.tasks.filter(t=>t.start==null)];
+  const shown = () => {
+    const last=lastStarted(),run=state.tasks.filter(isRunning).sort((a,b)=>a.start-b.start);
+    return lined().flatMap(t=>[...(isRunning(t)?[]:[t]),...(t===last?run:[])]);
+  };
+  /** 一覧で、どのSectionの見出しの下に出ているか（実行中のタスクは、記録のSectionとちがうことがある） */
+  const shownSec = t => isRunning(t)?lastStarted().sec:t.sec;
+  const nextMain = () => mine().find(t=>stateOf(t)==='pending'&&!t.para)||firstPending();
+  const calcRows = (tasks,run=runningTasks()) => tasks.map(t=>({hasTask:true,head:false,dateKey:t.date,sec:t.sec,est:t.estimate,startMs:t.start,endMs:t.end,para:isSub(t,run)}));
+  const newId = head => head+Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
+
+  // ---- 押した操作を、シートの返事を待たずに画面に当てる（TFG.gs の TFG_ACTIONS と同じ結果になるように） ----
+  function withHeads(tasks) {
+    const out=[];let sec='',day='';
+    tasks.forEach(t=>{
+      if(t.date!==day){day=t.date;sec='';}
+      if(t.sec!==''&&t.sec!==sec)out.push({hasTask:false,head:true,dateKey:t.date,sec:t.sec,startMs:null,para:false});
+      sec=t.sec;out.push({hasTask:true,head:false,dateKey:t.date,sec:t.sec,startMs:t.start,para:t.para,t});
+    });
+    return out;
+  }
+  function findTask(s,o) { return [...s.tasks,...s.old].find(t=>t.id===o.id&&t.date===o.day); }
+  function sameSection(tasks) { let sec='',day=''; tasks.forEach(t=>{ if(t.date!==day){day=t.date;sec='';} if(t.sec==='')t.sec=sec; sec=t.sec; }); }
+  function placeIndex(s,tasks,day,sec) {       // tasks のどこに入れるか（そのSectionのいちばん下。なければ時刻の順で前のSectionの下）
+    let at=-1;tasks.forEach((t,i)=>{if(t.date===day&&t.sec===sec)at=i;});
+    if(at>=0)return at+1;
+    const list=tasks.map((t,i)=>({t,i})).filter(x=>x.t.date===day);
+    if(!list.length)return tasks.length;
+    const order=s.sections.map(x=>x[0]),rank=order.indexOf(sec);
+    if(rank<0)return list[list.length-1].i+1;
+    let prev=-1;list.forEach(x=>{const k=order.indexOf(x.t.sec);if(k>=0&&k<rank)prev=x.i;});
+    return prev>=0?prev+1:list[0].i;
+  }
+  function moveStarted(s,t) {
+    const rows=withHeads(s.tasks),i=rows.findIndex(r=>r.t===t);
+    const plan=i<0?null:startMovePlan(rows,i,sectionAt(t.start,t.date,s.sections,TZ));
+    if(!plan)return;
+    const moved=rows.slice(plan.from,plan.from+plan.count).map(r=>r.t);
+    if(plan.sec!==null)moved.forEach(x=>{x.sec=plan.sec;});
+    if(plan.dest!==null){
+      const rest=s.tasks.filter(x=>!moved.includes(x));
+      const index=rows.slice(0,plan.dest).filter(r=>r.t&&!moved.includes(r.t)).length;
+      rest.splice(index,0,...moved);s.tasks=rest;
+    }
+    sameSection(s.tasks);
+  }
+  function insertTask(s,t,after,top) {
+    if(t.date!==s.date){if(t.date<s.today&&t.start==null){
+      const up=after?s.old.findIndex(x=>x.id===after&&x.date===t.date):-1,head=top?s.old.findIndex(x=>x.date===t.date&&x.sec===t.sec):-1;
+      s.old.splice(up>=0?up+1:head>=0?head:s.old.length,0,t);
+    }return;}
+    const at=after?s.tasks.findIndex(x=>x.id===after&&x.date===t.date):-1;
+    const first=top?s.tasks.findIndex(x=>x.date===t.date&&x.sec===t.sec):-1;
+    s.tasks.splice(at>=0?at+1:first>=0?first:placeIndex(s,s.tasks,t.date,t.sec),0,t);
+    sameSection(s.tasks);
+  }
+  const LOCAL = {
+    start(s,o){const t=findTask(s,o);if(!t||t.start!=null)return;t.start=o.at;moveStarted(s,t);},
+    finish(s,o){const t=findTask(s,o);if(!t||t.start==null||t.end!=null)return;t.end=Math.max(t.start,o.at);},
+    pause(s,o){
+      const t=findTask(s,o);if(!t||t.start==null)return;
+      if(t.end==null)t.end=Math.max(t.start,o.at);
+      const started=s.tasks.filter(x=>x.date===t.date&&x.start!=null),last=started[started.length-1]||t;
+      insertTask(s,{...t,id:o.newId,start:null,end:null,eval:'',sec:last.sec,estimate:t.estimate>0?Math.max(1,Math.round(t.estimate-(t.end-t.start)/MIN)):0},last.id);
+    },
+    update(s,o){
+      const t=findTask(s,o),set=o.set;if(!t)return;
+      const began=t.start;
+      ['title','estimate','project','eval','para','start','end'].forEach(k=>{if(set[k]!==undefined)t[k]=set[k];});
+      if(set.para===false)s.subs=tfgSubs_(s.subs,t.title,[]);
+      if(t.start!==began){if(t.start!=null)moveStarted(s,t);else LOCAL.move(s,{id:t.id,day:t.date,sec:t.sec,after:''});}
+      if(set.date!==undefined&&set.date!==t.date){
+        s.tasks=s.tasks.filter(x=>x!==t);s.old=s.old.filter(x=>x!==t);
+        t.date=set.date;if(set.sec!==undefined)t.sec=set.sec;insertTask(s,t);
+      } else if(set.sec&&set.sec!==t.sec){
+        s.tasks=s.tasks.filter(x=>x!==t);t.sec=set.sec;s.tasks.splice(placeIndex(s,s.tasks,t.date,t.sec),0,t);sameSection(s.tasks);
+      }
+    },
+    move(s,o){
+      const t=findTask(s,o);if(!t||t.start!=null)return;
+      const rest=s.tasks.filter(x=>x!==t),sec=o.sec||t.sec;
+      let after=-1,started=-1,first=-1;
+      rest.forEach((x,i)=>{if(x.date!==t.date||x.sec!==sec)return;if(first<0)first=i;if(x.start!=null)started=i;if(x.id===o.after)after=i;});
+      if(started>after)after=started;
+      const at=after>=0?after+1:first>=0?first:placeIndex(s,rest,t.date,sec);
+      t.sec=sec;rest.splice(at,0,t);s.tasks=rest;sameSection(s.tasks);
+    },
+    add(s,o){if(findTask(s,o))return;insertTask(s,{id:o.id,date:o.day,title:o.title,estimate:o.estimate,start:o.start||null,end:o.end||null,para:o.para===true,project:o.project||'',sec:o.sec||'',eval:o.eval||''},o.after,o.top);},
+    // マルチ編集モード。task（画面が持っていた中身）は、別の日へ移したあとの「元にもどす」を、返事を待たずに出すため
+    moveMany(s,o){o.items.forEach(q=>{
+      const same=q.to===q.day,seed=q.id.startsWith('rtn_');
+      if((same?q.sec===undefined:seed)||!seed&&[...s.tasks,...s.old].some(x=>x.id===q.id&&x.date!==q.day))return;
+      const t=findTask(s,q)||(q.task&&{...q.task,date:q.day});if(!t||t.start!=null||same&&t.sec===q.sec&&!q.after&&!q.top)return;
+      s.tasks=s.tasks.filter(x=>x!==t);s.old=s.old.filter(x=>x!==t);
+      t.date=q.to;if(q.sec!==undefined)t.sec=q.sec;insertTask(s,t,q.after,q.top);
+    });},
+    removeMany(s,o){o.items.forEach(q=>{const t=findTask(s,q);if(t&&t.start==null)LOCAL.remove(s,q);});},
+    addMany(s,o){o.items.forEach(q=>LOCAL.add(s,{...q,start:null,end:null}));},
+    pairMany(s,o){o.items.forEach(q=>{
+      const t=findTask(s,q);if(!t||t.start!=null)return;
+      if(q.para&&!s.tasks.some(x=>x!==t&&x.date===t.date&&x.id===q.after))return;
+      s.tasks=s.tasks.filter(x=>x!==t);t.para=q.para===true;if(q.sec!==undefined)t.sec=q.sec;insertTask(s,t,q.after,q.top);
+    });},
+    subSet(s,o){
+      s.subs=tfgSubs_(s.subs,o.main,o.subs);
+      s.tasks.forEach(t=>{if(t.start!=null&&t.end==null)t.para=t.title===o.main?false:o.subs.includes(t.title)||t.para;});
+    },
+    remove(s,o){s.tasks=s.tasks.filter(t=>!(t.id===o.id&&t.date===o.day));s.old=s.old.filter(t=>!(t.id===o.id&&t.date===o.day));},
+    routineAdd(s,o){if(!s.routines.some(r=>r.id===o.id))s.routines.push({id:o.id,title:o.title,estimate:o.estimate,days:o.every?[]:o.days,every:o.every||0,sec:o.sec||'',project:o.project||'',on:true,from:o.from||shiftKey(s.today,1),last:''});},
+    routineOn(s,o){const r=s.routines.find(x=>x.id===o.id);if(r)r.on=o.on;},
+    routineSet(s,o){
+      const r=s.routines.find(x=>x.id===o.id);if(!r)return;
+      ['title','sec','project','estimate'].forEach(k=>{if(o[k]!==undefined)r[k]=o[k];});if(!o.every&&!o.days)return;
+      if(r.last<s.today&&!tfgRoutineOn_(r,s.today))r.last=s.today;      // 今日の曜日を足しても、入るのは明日から
+      r.from=o.every?o.from:r.every?shiftKey(s.today,1):r.from;r.every=o.every||0;r.days=o.every?[]:o.days;
+    },
+    routineRemove(s,o){s.routines=s.routines.filter(r=>r.id!==o.id);},
+    settings(s,o){
+      s.dayStart=o.dayStart;if(!o.sections)return;
+      const plan=tfgSectionPlan_(o.sections,s.sections,o.dayStart);
+      if(plan.error||JSON.stringify(plan.times)===JSON.stringify(s.sections))return;
+      [...s.tasks,...s.old].forEach(t=>{t.sec=tfgMovedSec_(plan.moves,t.sec,t.start==null||t.date>=s.today);});
+      s.routines.forEach(r=>{r.sec=tfgMovedSec_(plan.moves,r.sec,true);});
+      s.sections=plan.times;
+    }
+  };
+  /** 今日のタスクを「終わった → 実行中 → まだ」の順にする。時間が終わったSectionの、まだのタスクは、いまのSectionへ（TFG.gs の tfgCarry_ と同じ）。直したら true */
+  function carry(s) {
+    const plan=tfgCarryPlan_(s.tasks.map(t=>({dateKey:t.date,sec:t.sec,startMs:t.start==null?null:t.start})),s.today,now(),s.sections,TZ);
+    if(!plan)return false;
+    plan.secs.forEach(([i,sec])=>{s.tasks[i].sec=sec;});s.tasks=plan.order.map(i=>s.tasks[i]);return true;
+  }
+  /** もう時間が終わったSectionか（今日だけ） */
+  const isOver = sec => state.date===state.today&&tfgOver_(sec,state.today,now(),state.sections,TZ);
+  function replay() {
+    state=JSON.parse(JSON.stringify(base));carry(state);
+    queue.forEach(o=>{LOCAL[o.action](state,o);carry(state);});
+  }
+
+  // ---- シートとのやりとり ----
+  function loadQueue() { try { const v=JSON.parse(localStorage.getItem('tfg-queue')||'[]'); return Array.isArray(v)?v.filter(o=>o&&typeof o.action==='string'):[]; } catch(e) { return []; } }
+  function saveQueue() { try { localStorage.setItem('tfg-queue',JSON.stringify(queue)); } catch(e) { /* 残せないブラウザでは、開いているあいだだけ覚える */ } }
+  function rpc(req) { return new Promise((resolve,reject)=>{
+    if(!window.google||!google.script)return reject(new Error('Googleへの接続がありません。TaskChute OpenのURLから開いてください。'));
+    const timer=setTimeout(()=>reject(new Error('返事がありません。')),60000);
+    google.script.run.withSuccessHandler(v=>{clearTimeout(timer);v?resolve(JSON.parse(v)):reject(new Error('返事が空でした。'));})
+      .withFailureHandler(e=>{clearTimeout(timer);reject(e);}).tfgCall(JSON.stringify(req));   // 字にして渡す（そのまま渡すと、空（null）の項目が落ちる）
+  }); }
+  function act(action,data) {
+    const op={action,...data};
+    queue.push(op);saveQueue();carry(state);LOCAL[action](state,op);carry(state);render();pump();
+  }
+  /** was は、同期でIDがかわったタスク（シートで足したもの・繰り返し）を、名前で見つけるため */
+  function taskAct(action,t,data={}) { act(action,{id:t.id,day:t.date,was:{title:t.title,sec:t.sec},...data}); }
+  function refresh() { wantGet=true;pump(); }
+  async function pump() {
+    if(sending)return;
+    clearTimeout(retryTimer);
+    queue=queue.filter(o=>LOCAL[o.action]);      // 前の版の画面で押した、いまはない操作は、すてる
+    if(!queue.length&&!wantGet){showSaveState();return;}
+    sending=true;showSaveState();
+    const op=queue[0],asked=selectedDate;
+    if(!op)wantGet=false;
+    let wait=0;
+    try {
+      const got=await rpc({...(op||{action:'get'}),k:KEY,date:asked,...(past&&!PWA.pastOld?{}:{past:true})});
+      if(got.retry){if(!op)wantGet=true;wait=3000;}
+      else {
+        failures=0;
+        if(got.past){past=got.past;PWA.pastOld=false;suggestTasks();}
+        if(op){queue.shift();saveQueue();}
+        offset=got.state.now-Date.now();
+        cache[asked]=got.state;PWA.keep(asked,got);
+        if(asked===selectedDate)base=got.state;else wantGet=true;
+        if(got.ok===false)notify((op&&op.was?'「'+op.was.title+'」：':'')+got.error);
+        else if(!op||!queue.length)clearProblem();
+      }
+    } catch(error) {
+      failures++;if(!op)wantGet=true;
+      wait=Math.min(60000,5000*failures);
+      problem(error.message||String(error));
+    }
+    sending=false;PWA.cover(base);
+    if(base){replay();render();showNow();}
+    if(wait)retryTimer=setTimeout(pump,wait);else if(queue.length||wantGet)pump();
+    showSaveState(wait>0);
+  }
+  function showSaveState(waiting=false) {
+    const s=$('saveState');
+    s.classList.toggle('waiting',waiting&&queue.length>0);
+    s.textContent=queue.length?(waiting?'まだ保存できていません '+queue.length+'件':'保存中…')
+      :!navigator.onLine?'電波がありません':sending&&!syncing?'読み込み中…':state?(state.sync.replace('TCC2と同期 ','前回の同期 ')||'最終更新 '+timeText(state.now)):'';
+    PWA.pill(queue.length,failures);
+    const b=$('refresh');
+    if(state)b.hidden=false;
+    b.disabled=!!syncing;b.textContent=syncing?'同期中…':state&&state.linked?'TCC2と同期':'更新';
+  }
+
+  // ---- 「TCC2と同期」ボタン ----
+  // 押すと合図を置き、Mac の同期プログラムがそれを見て同期する。終わったら、シートを読みなおして画面に出す
+  let syncing=false;
+  const SYNC_GIVE_UP=240000;
+  const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+  function syncRpc(req) { return new Promise((resolve,reject)=>{
+    const timer=setTimeout(()=>reject(new Error('返事がありません。')),30000);
+    google.script.run.withSuccessHandler(v=>{clearTimeout(timer);v?resolve(JSON.parse(v)):reject(new Error('返事が空でした。'));})
+      .withFailureHandler(e=>{clearTimeout(timer);reject(e);}).tfgSync(JSON.stringify(req));
+  }); }
+  /** 押した操作を送り終え、読みなおしも終わるまで待つ。終われば true */
+  async function settled(until) { while(queue.length||sending||wantGet){if(Date.now()>until)return false;await sleep(200);}return true; }
+  async function syncNow() {
+    if(syncing)return;
+    syncing=true;showSaveState();
+    const ask=newId('y_'),until=Date.now()+SYNC_GIVE_UP;
+    let result='late',placed=false;
+    try {
+      if(!await settled(Date.now()+60000))result='unsaved';
+      else while(Date.now()<until) {
+        try {
+          const got=await syncRpc({k:KEY,ask,go:!placed});
+          placed=true;
+          if(got.state==='ok'||got.state==='ng'||got.state==='asleep'){result=got.state;break;}
+        } catch(error) { if(!navigator.onLine){result='offline';break;} }
+        await sleep(2000);
+      }
+      if(result==='ok'){refresh();if(!await settled(Date.now()+60000))result='unsaved';}
+    } finally { syncing=false;showSaveState(); }
+    const left=/送れず(\d+)件/.exec(state?state.sync:'');
+    if(result==='ok'&&!left)notify('TCC2と同期しました。',true);
+    else notify({
+      ok:'TCC2と同期しましたが、'+(left?left[1]:'')+'件はTCC2に送れませんでした。次の同期で、もう一度送ります。',
+      ng:'TCC2と同期できませんでした。少し待って、もう一度押してください。',
+      asleep:'Macが眠っているか、電源が切れているので、同期できません。Macを開いてから、もう一度押してください。',
+      offline:'電波がないので、同期できません。つながってから、もう一度押してください。',
+      unsaved:'まだシートとやりとりしているところです。少し待って、もう一度押してください。',
+      late:'時間がかかりすぎているので、待つのをやめました。「前回の同期」の時刻がいまの時刻になれば、同期できています。'
+    }[result]);
+  }
+
+  // ---- お知らせ ----
+  let noticeKind='',noticeTimer=0;
+  function notify(message,success=false,extra=null) {
+    noticeKind='message';
+    $('notice').className='notice'+(success?' success':'');
+    $('notice').replaceChildren(el('span','',message),...(extra?[extra]:[]),button('閉じる',closeNotice,'quiet'));
+    clearTimeout(noticeTimer);if(success)noticeTimer=setTimeout(closeNotice,extra?15000:7000);
+  }
+  function closeNotice() { clearTimeout(noticeTimer);noticeKind='';$('notice').className='notice hidden'; }
+  function problem(message) {
+    if(!state)$('loading').textContent='読み込めませんでした。少し待って、もう一度つなぎます。（'+message+'）';
+    if(!queue.length||failures<2)return;
+    clearTimeout(noticeTimer);noticeKind='problem';$('notice').className='notice';
+    $('notice').replaceChildren(el('span','',navigator.onLine?'保存できていません。つながるまで、くり返し送ります。（'+message+'）':'電波がありません。押した操作は残してあり、つながったら送ります。'),
+      button('いま送る',()=>pump()),button('この操作をやめる',()=>{queue.shift();saveQueue();failures=0;closeNotice();if(base){replay();render();}pump();},'quiet'));
+  }
+  function clearProblem() { if(noticeKind==='problem')closeNotice(); }
+
+  // ---- 画面 ----
+  /** 上の固定枠の高さ。飛んだ先や知らせが、枠の下にかくれないように使う */
+  const fixedHeight = () => getComputedStyle($('fixedTop')).position==='sticky'?$('fixedTop').offsetHeight:0;
+  const measureFixed = () => {document.documentElement.style.setProperty('--fixed',fixedHeight()+'px');document.documentElement.style.setProperty('--notice',$('notice').offsetHeight+'px');placeNotice();};
+  /** 知らせを出す所。固定枠がいま見えている所の、すぐ下（いちばん上までもどしたときも、枠にかぶらない） */
+  const placeNotice = () => document.documentElement.style.setProperty('--below',Math.max(0,Math.round($('fixedTop').getBoundingClientRect().bottom))+'px');
+  const watchFixed = new ResizeObserver(measureFixed);watchFixed.observe($('fixedTop'));watchFixed.observe($('notice'));
+  addEventListener('resize',measureFixed);addEventListener('scroll',placeNotice,{passive:true});
+  function setOptions(select,keep) {
+    const list=state.sections.map(s=>s[0]);
+    state.tasks.forEach(t=>{if(t.sec&&!list.includes(t.sec))list.push(t.sec);});
+    const value=keep!==undefined?keep:select.value;
+    if(value&&!list.includes(value))list.push(value);
+    if(select.dataset.list!==list.join('\n')){select.dataset.list=list.join('\n');select.replaceChildren(...(list.length?list:['']).map(n=>{const o=el('option','',n||'なし');o.value=n;return o;}));}
+    if(value)select.value=value;
+  }
+  const secNow = () => (state.date===today()&&sectionAt(now(),today(),state.sections,TZ))||(state.sections[0]||[''])[0];
+  function render() {
+    // 行を押しているあいだは描きなおさない（保存の返事で行が作りなおされると、つかめなくなる）。放したら描く
+    if(dragging||pressing){drawLater=true;return;}
+    if(!state)return;
+    drawLater=false;
+    $('loading').classList.add('hidden');$('content').classList.remove('hidden');
+    $('content').classList.toggle('stale',(selectedDate||state.today)!==state.date);
+    $('date').value=selectedDate||state.date;
+    const shownDay=new Date($('date').value+'T12:00:00+09:00'),dayText=o=>new Intl.DateTimeFormat('ja-JP',{timeZone:TZ,...o}).format(shownDay);
+    $('dateYear').textContent=dayText({year:'numeric'});$('dateDay').textContent=dayText({month:'long',day:'numeric'});$('dateWeek').textContent=dayText({weekday:'long'});
+    setOptions($('newSec'));
+    if($('projects').dataset.list!==state.projects.join('\n')){$('projects').dataset.list=state.projects.join('\n');$('projects').replaceChildren(...state.projects.map(p=>{const o=el('option');o.value=p;return o;}));}
+    const opened=new Set(picking?[]:[...document.querySelectorAll('.task-row[open]')].map(e=>e.dataset.key));
+    keepPicks();
+    renderList(opened);
+    $('carryDetails').classList.toggle('hidden',!state.old.length||state.date!==state.today);
+    $('carrySummary').textContent='前日までの未完了（'+state.old.length+'件）';
+    $('carryList').replaceChildren(...(picking&&state.old.length?[carryHead()]:[]),...state.old.map(t=>taskRow(t,null,opened.has(keyOf(t)))));
+    renderPick();
+    renderRoutines();
+    if($('settingsDetails').open&&!settingsTouched)fillSettings();
+    tick();
+  }
+  function renderList(opened) {
+    $('content').classList.toggle('past-day',state.date<state.today);
+    const out=[],last=lastStarted(),run=shown().filter(isRunning);let sec=null,day='',n=0;
+    const put=t=>out.push(taskRow(t,t.date===state.date?++n:null,opened.has(keyOf(t))));
+    lined().forEach(t=>{
+      if(t.date!==day){
+        day=t.date;sec=null;
+        if(day!==state.date&&(last&&last.date===day||state.tasks.some(x=>x.date===day&&!isRunning(x)))){const h=el('div','section-row');h.append(el('span','section-name','前の日から続いたタスク'));out.push(h);}
+      }
+      if(t.date===state.date&&t.sec!==sec&&t.sec!==''){sec=t.sec;out.push(sectionRow(sec));}
+      if(!isRunning(t))put(t);
+      if(t===last)run.forEach(put);
+    });
+    if(!state.tasks.length)out.push(el('div','empty','まずは、今から取り組むタスクを追加しましょう。'));
+    $('taskList').replaceChildren(...out);
+  }
+  function sectionRow(sec) {
+    const list=mine().filter(t=>t.sec===sec),done=list.filter(t=>stateOf(t)==='done').length;
+    const time=state.sections.find(x=>x[0]===sec);
+    const row=el('div','section-row'),bar=el('span','section-bar'),fill=el('i');row.dataset.sec=sec;
+    fill.style.width=(list.length?100*done/list.length:0)+'%';bar.append(fill);
+    if(time)row.append(el('span','section-time',hm(time[1])+'–'+hm(time[2])));
+    row.append(el('span','section-name',sec),bar,el('span','section-space'));
+    const free=el('span','section-num section-free');free.dataset.sec=sec;
+    const est=el('span','section-num',estText(list.reduce((a,t)=>a+t.estimate,0)));est.title='見積の合計';
+    const count=el('span','section-num',done+' / '+list.length);count.title='完了 / タスクの数';
+    let last;
+    if(picking)last=pickAll(list,sec);
+    else {last=button('＋',()=>openAdd(sec),'quiet');last.setAttribute('aria-label',sec+'にタスクを追加');}
+    row.append(free,est,count,...(last?[last]:[]));return row;
+  }
+  function openAdd(sec) { setOptions($('newSec'),sec);$('addDetails').open=true;if(touch)typing(true);else $('addDetails').scrollIntoView({block:'center'});$('newTitle').focus({preventScroll:touch}); }
+  function start(t) { taskAct('start',t,{at:now()}); }
+  function finish(t) { taskAct('finish',t,{at:now()}); }
+  function pause(t) { taskAct('pause',t,{at:now(),newId:newId('s_')});notify('「'+t.title+'」を中断しました。残りは、同じ名前のタスクとして下に足してあります。',true); }
+  const movable = t => stateOf(t)==='pending'&&t.date===state.date;
+
+  function taskRow(t,number,open) {
+    const st=stateOf(t),next=state.date===state.today?nextMain():null,sub=st!=='done'&&isSub(t);
+    const row=el('details','task-row '+st+(t===next?' task-next':'')+(sub?' is-sub':''));row.dataset.key=keyOf(t);row.dataset.sec=shownSec(t);row.dataset.id=t.id;
+    const summary=el('summary','task-line');summary.title=t.title+' — 名前の字を押すと名前を直せる。ほかの所（名前の横の空いた所も）を押すと詳細・修正';
+    const num=el('span','row-number',number===null?'':pad(number)),can=picking&&st==='pending';
+    if(can)num.replaceChildren(el('span','pick-box',picked.has(keyOf(t))?'✓':''));
+    if(number!==null&&!picking&&movable(t)){
+      row.classList.add('can-drag');summary.title+='。つかんで上下に動かすと、順番がかわります';summary.addEventListener('pointerdown',e=>dragStart(e,t,row));
+    }
+    summary.append(num);
+    const title=el('span','row-title');title.title=t.title;
+    if(!picking&&st!=='done'&&t.date===state.date&&t.date>=state.today){
+      const b=button('Sub',e=>{e.preventDefault();e.stopPropagation();setSub(t,!sub);},'sub-mark'+(sub?' on':''));
+      b.title=sub?'Subです。押すと、Subから外します':'Subにする（Mainを止めずに、別に進める）';
+      b.setAttribute('aria-label',t.title+'をSubにする');b.setAttribute('aria-pressed',String(sub));title.append(b);
+    }else if(sub)title.append(el('span','sub-mark on','Sub'));
+    title.append(el('span','row-name',t.title));summary.append(title,el('span','row-project',t.project));
+    const facts=el('span','row-facts');
+    [['見',t.estimate===0?'—':hm(t.estimate),'見積'],['実',actualHm(elapsed(t)),'実績'],['始',stampText(t.start,t.date),'開始'],['終',stampText(t.end,t.date),'終了']].forEach(([short,value,label])=>{
+      const cell=el('span','row-fact'),v=el('span','',value);cell.title=label;
+      if(label==='実績'){v.className='row-duration';v.dataset.key=keyOf(t);}
+      const which=label==='見積'?'estimate':label==='開始'?'start':label==='終了'?'end':'';
+      if(which&&!picking&&(which==='estimate'||timeEditable(t,which))){
+        cell.classList.add('time-tap');cell.setAttribute('role','button');cell.tabIndex=0;cell.title=label+'を直す';
+        const open=e=>{e.preventDefault();e.stopPropagation();which==='estimate'?openEstimatePop(t,cell):openTimePop(t,which,cell);};
+        cell.addEventListener('click',open);cell.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')open(e);});
+      }
+      cell.append(el('span','row-fact-label',short),v);facts.append(cell);
+    });summary.append(facts);
+    const actions=el('span','row-action');
+    let run=null,label='';
+    if(st==='running'){run=()=>finish(t);label='終了';}
+    else if(st==='pending'&&t.date<state.today){run=()=>toDay(t,state.today);label='今日へ';}
+    else if(st==='pending'&&t.date===state.today){run=()=>start(t);label='開始';}
+    if(run&&!can){
+      const b=label==='今日へ'?button(label,run,'primary'):button('',run,'state-btn '+st);b.setAttribute('aria-label',t.title+'を'+label);
+      if(label!=='今日へ'){b.append(stateIcon(st));b.title=statusNames[st]+'。押すと'+label+'します';}
+      b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();});actions.append(b);
+    }else{
+      const mark=el('span','state-btn '+st);mark.append(stateIcon(st));mark.setAttribute('role','img');mark.setAttribute('aria-label',statusNames[st]);mark.title=statusNames[st];actions.append(mark);
+    }
+    num.after(actions);summary.append(el('span','row-chevron','›'));row.append(summary);
+    if(picking){
+      row.classList.add(can?'can-pick':'no-pick');row.classList.toggle('picked',can&&picked.has(keyOf(t)));
+      if(can){summary.setAttribute('role','checkbox');summary.setAttribute('aria-checked',String(picked.has(keyOf(t))));summary.title='';}
+      summary.addEventListener('click',e=>{e.preventDefault();if(can)togglePick([t],!picked.has(keyOf(t)));});
+      return row;
+    }
+    // タスク名の字を押すと、その場で打ち直せる。行を開くのは、ほかの所。
+    // 名前の横の空いた所も、行を開く
+    // 押した所は pointerdown で見る（つかんで動かすときは、押した場所と click の届く先がずれるため）。動かしたあとの click は、つかむ処理が止める
+    title.classList.add('title-tap');
+    let onTitle=false;
+    summary.addEventListener('pointerdown',e=>{onTitle=!!e.target.closest('.row-name');});
+    summary.addEventListener('click',e=>{if(!onTitle||!summary.isConnected)return;onTitle=false;e.preventDefault();openTitleEdit(t,title);});      // 動かしたあとは描きなおすので、前の行には出さない
+    const detail=el('div','row-expanded');row.append(detail);
+    const fill=()=>{if(row.open&&!detail.children.length)detail.append(taskCard(t,number));};
+    row.addEventListener('toggle',()=>{fill();tick();});if(open){row.open=true;fill();}return row;
+  }
+  // ---- くり返し：今日の分と、毎回の設定を見分ける ----
+  let shownRoutine='';
+  const openSecs=new Set();        // 開いているSection（描きなおしても閉じない）
+  /** くり返しの一覧。Sectionごとに畳み、開いた所だけを作る（67件を1分ごとに描きなおすと重いため） */
+  function renderRoutines() {
+    if(!$('routineDetails').open){$('routineList').replaceChildren();return;}
+    const order=state.sections.map(s=>s[0]),secs=[...new Set(state.routines.map(r=>r.sec))].sort((a,b)=>(order.indexOf(a)+99)%99-(order.indexOf(b)+99)%99);
+    $('routineList').replaceChildren(...(state.routines.length?[]:[el('p','caption','ルーチンは、まだありません。')]),...secs.map(sec=>{
+      const list=state.routines.filter(r=>r.sec===sec),box=el('details','routine-sec-box'),off=list.filter(r=>!r.on).length;
+      box.append(el('summary','',(sec||'Sectionなし')+'（'+list.length+'件'+(off?'・停止中'+off:'')+'）'));
+      const fill=()=>{if(box.open&&box.children.length===1)box.append(...list.map(routineCard));};
+      box.open=openSecs.has(sec);fill();
+      box.addEventListener('toggle',()=>{if(box.open)openSecs.add(sec);else if(box.isConnected)openSecs.delete(sec);fill();});return box;
+    }));
+  }
+  function routineCard(r) {
+    const c=el('div','card routine'+(r.id===shownRoutine?' shown':'')),info=el('div'),next=nextRoutineDay(r);c.dataset.id=r.id;
+    info.append(el('div','task-title',r.title),el('p','task-meta',[daysText(r),'見積 '+hm(r.estimate),r.project].filter(Boolean).join(' ／ ')),
+      el('p','routine-next',next?'次に入る日：'+dayLabel(next):'停止中（一覧には入りません）'));
+    c.append(info,button('設定を直す',()=>openRoutineEditor(r.id)),button(r.on?'次から止める':'また入れる',()=>act('routineOn',{id:r.id,on:!r.on})));
+    if(!(state.linked&&r.id.startsWith('rtn_')))c.append(sure('設定を消す',()=>act('routineRemove',{id:r.id}),'quiet danger'));
+    return c;
+  }
+  const daysText = r => r.every?r.every+'日ごと':r.days.length===7?'毎日':'毎週 '+r.days.map(d=>names[d]).join('・');
+  const routineOf = t => state.routines.find(r=>r.id===t.id)
+    ||state.routines.find(r=>r.title===t.title&&r.project===t.project&&r.sec===t.sec)||state.routines.find(r=>r.title===t.title&&r.project===t.project)
+    ||state.routines.find(r=>(r.tccTitle!=null||r.tccProject!=null)&&(r.tccTitle??r.title)===t.title&&(r.tccProject??r.project)===t.project);      // 名前を直す前に入った分
+  /** 次に一覧へ入る日。シート側の tfgRoutinesOfDay_ と同じ決め方 */
+  function nextRoutineDay(r) {
+    if(!r.on)return '';
+    let day=r.last>=state.today?shiftKey(state.today,1):state.today;if(r.from>day)day=r.from;
+    for(let i=0;i<Math.max(7,r.every||0);i++,day=shiftKey(day,1))if(tfgRoutineOn_(r,day))return day;
+    return '';
+  }
+  const dayLabel = key => Number(key.slice(5,7))+'月'+Number(key.slice(8))+'日（'+names[new Date(key+'T12:00:00Z').getUTCDay()]+'）';
+  /** そのタスクの設定の所まで送り、ピンクの枠でしめす（上の固定枠に隠れないよう、画面のまん中に出す） */
+  function openRoutine(id) {
+    const r=state.routines.find(o=>o.id===id);if(!r)return;
+    shownRoutine=id;openSecs.add(r.sec);$('routineDetails').open=true;renderRoutines();
+    const card=$('routineList').querySelector('.shown');if(card)card.scrollIntoView({block:'center'});
+  }
+  function repeatNote(t) {
+    const r=routineOf(t),seed=isRoutineSeed(t);if(!r&&!seed)return null;
+    const box=el('div','repeat-note'),text=el('p');
+    if(!r)text.append(el('strong','','TCC2のルーチン'));
+    else text.append(el('strong','','ルーチン：'+daysText(r)+(r.on?'':'（停止中）')));
+    box.append(text);if(r)box.append(button('ルーチンを見る',()=>openRoutine(r.id),'quiet'));
+    return box;
+  }
+  function taskCard(t,number) {
+    const st=stateOf(t);
+    const c=el('article','card'+(st==='done'?' completed':st==='running'?' task-running':''));
+    const row=el('div','task-top'),main=el('div','task-main'),title=el('div','task-title');
+    if(number!==null)row.append(el('span','task-number',pad(number)));
+    title.append(el('span','status '+st,statusNames[st]),document.createTextNode(t.title));
+    main.append(title);row.append(main);c.append(row);
+    main.append(el('p','task-meta',[t.sec,t.project,st!=='done'&&isSub(t)?'Sub':'',t.eval?'評価 '+t.eval:'',t.date===state.date?'':t.date+' のタスク'].filter(Boolean).join(' ／ ')));
+    const facts=el('div','task-facts');
+    [['見積',estimateText(t)],['実績',actualDuration(elapsed(t))],['開始',stampText(t.start,t.date)],['終了',stampText(t.end,t.date)]].forEach(([label,value])=>{
+      const cell=el('div');cell.append(el('small','',label));const text=el('strong',label==='実績'?'actual-value task-duration':'',value);
+      if(label==='実績')text.dataset.key=keyOf(t);cell.append(text);facts.append(cell);
+    });c.append(facts);
+    if(st!=='done'&&t.date===state.today){const f=el('div','forecast');f.dataset.key=keyOf(t);c.append(f);}
+    const note=repeatNote(t);if(note)c.append(note);
+    const actions=el('div','task-actions'),day=t.date<state.today?state.today:shiftKey(t.date,1);
+    if(st==='running')actions.append(button('中断',()=>pause(t)),button('終了',()=>finish(t),'primary'));
+    if(st==='pending'&&t.date===state.today)actions.append(button('開始',()=>start(t),'primary'));
+    actions.append(button('修正',()=>openEditor(t),'quiet'));
+    if(movable(t)){
+      const list=mine(),i=list.indexOf(t),up=moveTarget(t,-1),down=moveTarget(t,1);
+      if(state.date===state.today&&firstPending()!==t&&i>0)actions.append(button('次にやる',()=>taskAct('move',t,{sec:firstPending().sec,after:''})));
+      [['↑ 上へ',up,'上へ'],['↓ 下へ',down,'下へ']].forEach(([label,to,say])=>{
+        const b=button(label,()=>taskAct('move',t,to),'quiet');b.setAttribute('aria-label',t.title+'を'+say);b.disabled=!to;b.style.cursor=to?'':'default';actions.append(b);
+      });
+    }
+    if(st!=='done')actions.append(button(isSub(t)?'Subをやめる':'Subにする',()=>setSub(t,!isSub(t)),'quiet'));
+    if(st==='pending'&&!isRoutineSeed(t))actions.append(button(t.date<state.today?'今日へ':t.date===state.today?'明日へ':'次の日へ',()=>toDay(t,day),'quiet'));
+    if(st==='done'&&!routineOf(t))actions.append(button('ルーチンにする',()=>openRoutineMaker(t)));
+    if(st!=='pending')actions.append(sure('未着手に戻す',()=>{
+      taskAct('update',t,{set:{start:null,end:null}});
+      if(state.linked&&t.id.startsWith('task_'))notify('「'+t.title+'」を未着手に戻しました。TCC2にもう送った時刻は、次の同期でもどってきます。そのときは、TCC2のほうで直してください。',true);
+    }));
+    actions.append(sure('削除',()=>removeTask(t),'quiet danger'));
+    c.append(actions);return c;
+  }
+  /** TCC2の繰り返しのうち、まだ始めていないもの。別の日には移せない */
+  const isRoutineSeed = t => t.id.startsWith('rtn_');
+  function toDay(t,day) { taskAct('update',t,{set:{date:day}});notify('「'+t.title+'」を'+(day===state.today?'今日':Number(day.slice(5,7))+'月'+Number(day.slice(8))+'日')+'に移しました。',true); }
+  function removeTask(t) {
+    const list=state.tasks.filter(x=>x.date===t.date),i=list.indexOf(t),after=i>0&&list[i-1].sec===t.sec?list[i-1].id:'';
+    taskAct('remove',t);
+    notify('「'+t.title+'」を削除しました。',true,button('元にもどす',()=>{closeNotice();act('add',{id:t.id,day:t.date,title:t.title,estimate:t.estimate,project:t.project,sec:t.sec,para:t.para,eval:t.eval,start:t.start,end:t.end,after,top:!after});}));
+  }
+  /** 2回押すと動くボタン（まちがって押したときのため） */
+  function sure(text,fn,cls='quiet') {
+    let armed=0;
+    const b=button(text,()=>{if(armed){clearTimeout(armed);armed=0;fn();return;}b.textContent='もう一度押すと'+text;armed=setTimeout(()=>{armed=0;b.textContent=text;},4000);},cls);
+    return b;
+  }
+  /** 1つ上・1つ下。Sectionのはしなら、となりのSectionへ。動けなければ null */
+  function moveTarget(t,step) {
+    const list=shown().filter(x=>x.date===state.date),i=list.indexOf(t),x=list[i+step];
+    if(!x)return null;
+    const sec=shownSec(x);       // after が空なら、そのSectionの、始めたタスクのすぐ下
+    if(step>0)return sec===t.sec?{sec,after:x.id}:{sec,after:''};
+    if(sec!==t.sec)return isOver(sec)?null:{sec,after:x.start==null?x.id:''};      // 時間が終わったSectionへは、もどせない
+    if(stateOf(x)!=='pending')return null;
+    const p=list[i-2];
+    return {sec,after:p&&p.start==null&&p.sec===sec?p.id:''};
+  }
+
+  // ---- タスクの行をつかんで動かす（マウスは行のどこでも。指は、画面を送る動きと分けるため、長押ししてから。番号の所なら、すぐ） ----
+  const HOLD_MS=350;
+  function dragStart(e,t,row) {
+    if(e.button||dragging||pressing||e.target.closest('button,.time-tap'))return;
+    const line=e.currentTarget,y0=e.clientY,box=row.getBoundingClientRect(),grab=y0-box.top,wait=e.pointerType!=='mouse'&&!e.target.closest('.row-number');
+    let on=false,y=y0,drop=null,ghost=null,items=[],from=0,timer=0,hold=0;
+    const begin=()=>{
+      if(dragging||!row.isConnected)return end(null);
+      // 並びの高さは、つかんだときのものを使う（動かしているあいだは描きなおさない）
+      items=[...$('taskList').children].map(node=>{const b=node.getBoundingClientRect();return {node,top:b.top+scrollY,bottom:b.bottom+scrollY};});
+      from=items.findIndex(q=>q.node===row);
+      ghost=el('div','drag-ghost');ghost.style.left=box.left+'px';ghost.style.width=box.width+'px';
+      // つかんだ形は一覧の外（body）に置くので、列の幅（--act）を一覧から写す。写さないと列が1つになり、大きな塊になる
+      ghost.style.setProperty('--act',getComputedStyle(row).getPropertyValue('--act'));
+      const copy=row.cloneNode(false);copy.open=false;copy.append(line.cloneNode(true));ghost.append(copy);
+      row.classList.add('dragging');
+      on=true;dragging=t;document.body.append(ghost);document.body.classList.add('drag-now');
+      if(wait&&navigator.vibrate)navigator.vibrate(15);
+      timer=setInterval(()=>{const d=y<fixedHeight()+26?-14:y>innerHeight-60?14:0;if(d){scrollBy(0,d);aim();}},30);
+      aim();
+    };
+    /** いまの高さで放すと、どこに入るか。始めたタスクより上には入れない。入る場所は、まわりの行をずらしてあける */
+    const aim=()=>{
+      ghost.style.top=(y-grab)+'px';drop=null;
+      const at=y-grab+scrollY+line.offsetHeight/2,last=items[items.length-1],hit=at>=last.bottom?last:items.find(q=>at>=q.top&&at<q.bottom);
+      const {sec,key}=hit?hit.node.dataset:{},list=shown().filter(x=>x.date===state.date);let to=-1,i=key?list.findIndex(x=>keyOf(x)===key):-1;
+      if(sec&&(key?i>=0&&list[i].id!==t.id:true)){
+        let after='';
+        if(i>=0&&at<=(hit.top+hit.bottom)/2)i--;
+        if(i>=0&&list[i].id===t.id)i--;
+        if(i>=0&&shownSec(list[i])===sec)after=list[i].id;
+        const rest=list.filter(x=>shownSec(x)===sec&&x.id!==t.id),above=list[list.findIndex(x=>x.id===t.id)-1];
+        const k=Math.max(rest.findIndex(x=>x.id===after),rest.map(x=>x.start!=null).lastIndexOf(true));
+        after=k<0?'':rest[k].id;
+        if(sec!==t.sec||after!==(above&&shownSec(above)===sec?above.id:''))
+          to=1+items.findIndex(q=>k<0?!q.node.dataset.key&&q.node.dataset.sec===sec:q.node.dataset.key===keyOf(rest[k]));
+        if(to>0)drop={sec,after:k>=0&&rest[k].start==null?after:''};      // 始めたタスクのすぐ下なら、空で送る
+      }
+      const high=items[from].bottom-items[from].top;
+      items.forEach((q,i)=>{const d=!drop?0:i>=to&&i<from?high:i>from&&i<to?-high:0;q.node.style.transform=d?'translateY('+d+'px)':'';});
+    };
+    const move=ev=>{
+      if(ev.pointerId!==e.pointerId)return;
+      if(e.pointerType==='mouse'&&!ev.buttons)return end(ev);      // 放した合図が届かないまま、ボタンが離れている
+      y=ev.clientY;
+      if(!on){
+        if(Math.hypot(y-y0,ev.clientX-e.clientX)<(wait?9:5))return;
+        if(wait)return end(ev);      // 長押しの前に動いた＝画面を送っている
+        begin();if(!on)return;
+      }
+      ev.preventDefault();aim();
+    };
+    // 放した合図が届かないことがある（ほかの窓に移った、など）。どの形で終わっても必ずここに来て、つかんだままにしない
+    const ends=['pointerup','pointercancel','lostpointercapture','blur'];
+    const hide=()=>{if(document.hidden)end({type:'hidden'});},esc=ev=>{if(ev.key==='Escape')end(ev);};
+    const end=ev=>{
+      if(ev&&ev.pointerId!==undefined&&ev.pointerId!==e.pointerId)return;
+      clearTimeout(hold);clearInterval(timer);
+      removeEventListener('pointermove',move);ends.forEach(k=>removeEventListener(k,end));
+      document.removeEventListener('visibilitychange',hide);removeEventListener('keydown',esc);
+      pressing=false;
+      if(!on){setTimeout(()=>{if(drawLater)render();},60);return;}      // 押しただけのときは、click が届いてから描く
+      on=false;dragging=null;ghost.remove();document.body.classList.remove('drag-now');
+      items.forEach(q=>{q.node.style.transform='';q.node.classList.remove('dragging');});
+      const stop=c=>{c.preventDefault();c.stopPropagation();};
+      addEventListener('click',stop,{capture:true,once:true});setTimeout(()=>removeEventListener('click',stop,{capture:true}),50);
+      const live=findTask(state,{id:t.id,day:t.date});
+      if(!live||!movable(live)||!drop||ev.type!=='pointerup')return render();
+      taskAct('move',t,drop);
+    };
+    pressing=true;
+    addEventListener('pointermove',move);ends.forEach(k=>addEventListener(k,end));
+    document.addEventListener('visibilitychange',hide);addEventListener('keydown',esc);
+    if(wait)hold=setTimeout(begin,HOLD_MS);
+    try{line.setPointerCapture(e.pointerId);}catch(error){/* もう放している */}
+  }
+  // 指で動かしているあいだは、画面を送らせない。長押しのメニューも出さない
+  document.addEventListener('touchmove',e=>{if(dragging)e.preventDefault();},{passive:false});
+  document.addEventListener('contextmenu',e=>{if(dragging)e.preventDefault();});
+
+  // ---- マルチ編集モード ----
+  const PICK_MAX=40;               // TFG.gs の TFG_MANY_MAX と同じ
+  const pickable = () => [...(state.date===state.today?state.old:[]),...mine().filter(t=>stateOf(t)==='pending')];
+  const chosen = () => pickable().filter(t=>picked.has(keyOf(t)));
+  /** 始めた・消えた・別の日に移ったタスクは、選んだものから外す。過ぎた日には、この機能を出さない */
+  function keepPicks() {
+    if(state.date<state.today||!pickable().length)picking=false;
+    const live=new Set(pickable().map(keyOf));
+    picked.forEach(k=>{if(!picking||!live.has(k))picked.delete(k);});
+  }
+  function setPicking(on) { picking=on;picked.clear();if(on){$('addDetails').open=false;closeNotice();}render(); }
+  function togglePick(list,on) {
+    const at=document.activeElement&&document.activeElement.closest('.task-row'),key=at&&at.dataset.key;
+    list.forEach(t=>{if(on)picked.add(keyOf(t));else picked.delete(keyOf(t));});render();
+    if(key){const row=[...document.querySelectorAll('.task-row')].find(x=>x.dataset.key===key);if(row)row.querySelector('summary').focus({preventScroll:true});}
+  }
+  /** Sectionの見出しの「全部選ぶ」「はずす」 */
+  function pickAll(list,name) {
+    list=list.filter(t=>stateOf(t)==='pending');if(!list.length)return null;
+    const all=list.every(t=>picked.has(keyOf(t))),b=button(all?'はずす':'全部選ぶ',()=>togglePick(list,!all),'quiet');
+    b.setAttribute('aria-label',name+'のまだのタスクを'+(all?'はずす':'全部選ぶ'));return b;
+  }
+  function carryHead() {
+    const row=el('div','section-row');
+    row.append(el('span','section-name','前日までの未完了'),el('span','section-space'),pickAll(state.old,'前日まで'));return row;
+  }
+  function renderPick() {
+    $('pickStart').classList.toggle('hidden',picking||state.date<state.today||!pickable().length);
+    $('pickBar').classList.toggle('hidden',!picking);document.body.classList.toggle('pick-on',picking);$('taskList').classList.toggle('picking',picking);$('carryList').classList.toggle('picking',picking);
+    const list=picking?chosen():[],text=JSON.stringify([picking,state.date===state.today,list.map(keyOf)]);
+    if($('pickBar').dataset.text===text)return;      // 選んだものが同じなら作りなおさない（「もう一度押すと削除」を消さないため）
+    $('pickBar').dataset.text=text;if(!picking)return;
+    const seeds=list.filter(isRoutineSeed).length,over=list.length>PICK_MAX;
+    $('pickCount').textContent=list.length?list.length+'件を選択中':'編集するタスクを選ぶ';
+    $('pickNote').textContent=over?'一度に編集できるのは、'+PICK_MAX+'件までです。'
+      :seeds?(seeds===list.length?'':'うち'+seeds+'件は、')+'TCC2のルーチンです。'+(state.date===state.today?'明日':'次の日')+'へは移せません（Sectionは動かせます）。削除しても、TCC2には残ります。':'';
+    const go=button('移動',openPickMove,'primary'),move=button(state.date===state.today?'明日へ':'次の日へ',()=>moveChosen(shiftKey(state.date,1))),del=sure('削除',removeChosen,'danger');
+    go.disabled=over||!list.length;move.disabled=over||list.length===seeds;del.disabled=over||!list.length;
+    $('pickActions').replaceChildren(go,move,del,button('やめる',()=>setPicking(false),'quiet'));
+  }
+  /** 「元にもどす」で、もとの場所に置くための目じるし（同じSectionの、すぐ上のタスク。なければ先頭） */
+  function placeOf(t) {
+    const list=state.tasks.includes(t)?state.tasks:state.old,i=list.indexOf(t),up=list[i-1];
+    if(i<0)return {};
+    return up&&up.date===t.date&&up.sec===t.sec?{after:up.id}:{top:true};
+  }
+  const refOf = t => ({id:t.id,day:t.date,was:{title:t.title,sec:t.sec}});
+  function donePick(message,action,items) {
+    picking=false;picked.clear();render();
+    notify(message,true,button('元にもどす',()=>{closeNotice();act(action,{items});}));
+    $('notice').classList.add('float');      // 下のほうを見ているときも、「元にもどす」が見えるように
+  }
+  /** 選んだタスクを、to の日の sec のSectionの、いちばん下へ。sec が空なら、いまのSectionのまま */
+  function moveChosen(to,sec='') {
+    const all=chosen(),can=all.filter(t=>t.date===to||!isRoutineSeed(t)),left=all.length-can.length;
+    const list=can.filter(t=>t.date!==to||sec&&t.sec!==sec);if(!list.length)return;
+    const back=list.map(t=>({...refOf(t),day:to,to:t.date,sec:t.sec,...placeOf(t),task:{...t}}));
+    const day=list.some(t=>t.date!==to)||to!==state.date?(to===state.today?'今日':Number(to.slice(5,7))+'月'+Number(to.slice(8))+'日'):'';
+    if(sec)back.forEach(b=>{b.was={...b.was,sec};});
+    act('moveMany',{items:list.map(t=>({...refOf(t),to,...(sec?{sec}:{})}))});
+    donePick(list.length+'件を'+day+(sec?(day?'の':'')+'「'+sec+'」':'')+'に移しました。'+(left?'TCC2のルーチン'+left+'件は、移せないので残してあります。':''),'moveMany',back);
+  }
+  function removeChosen() {
+    const list=chosen(),seeds=list.filter(isRoutineSeed).length;if(!list.length)return;
+    const back=list.map(t=>({id:t.id,day:t.date,title:t.title,estimate:t.estimate,project:t.project,sec:t.sec,para:t.para,eval:t.eval,...placeOf(t)}));
+    act('removeMany',{items:list.map(refOf)});
+    donePick(list.length+'件を削除しました。'+(seeds?(seeds===list.length?'':'うち'+seeds+'件は')+'TCC2のルーチンなので、TCC2には残ります。':''),'addMany',back);
+  }
+  $('pickStart').onclick=()=>setPicking(true);
+
+  /** 「移動」：移す先の日とSectionを選ぶ */
+  function openPickMove() {
+    const n=chosen().length;if(!n)return;
+    $('pickMoveHeading').textContent=n+'件を移動';$('pickMoveDate').min=state.today;$('pickMoveDate').value=state.date;
+    $('pickMoveSec').replaceChildren();pickMoveSections();dialogError('pickMoveError','');$('pickMove').showModal();
+  }
+  /** 今日なら、もう終わったSectionは出さない（まだのタスクは、いまのSectionへ送られるため） */
+  function pickMoveSections() {
+    const day=$('pickMoveDate').value,box=$('pickMoveSec'),was=box.value,time=now();
+    const cur=day===state.today?state.sections.findIndex(s=>s[0]===sectionAt(time,day,state.sections,TZ)):-1;
+    const names=state.sections.slice(Math.max(0,cur)).map(s=>s[0]),items=chosen().some(t=>t.date===day)?[['','選んでください']]:[['','いまのSectionのまま']];
+    box.replaceChildren(...[...items,...names.map(s=>[s,s])].map(([v,text])=>{const o=el('option','',text);o.value=v;return o;}));
+    box.value=names.includes(was)?was:'';
+    const seeds=chosen().filter(t=>isRoutineSeed(t)&&t.date!==day).length;
+    $('pickMoveNote').textContent=seeds?'TCC2のルーチン'+seeds+'件は、別の日へは移せないので残ります。':'';
+  }
+  $('pickMoveDate').addEventListener('change',pickMoveSections);
+  $('cancelPickMove').onclick=()=>$('pickMove').close();
+  $('pickMoveForm').addEventListener('submit',e=>{
+    e.preventDefault();
+    const to=$('pickMoveDate').value,sec=$('pickMoveSec').value,all=chosen();
+    const stop=!/^\d{4}-\d{2}-\d{2}$/.test(to)||to<state.today?'今日か、それより先の日付を選んでください。'
+      :!all.length?'選んだタスクが、もう一覧にありません。'
+      :!sec&&all.some(t=>t.date===to)?'移す先のSectionか日付を選んでください。'
+      :all.every(t=>t.date!==to&&isRoutineSeed(t))?'選んだのはTCC2のルーチンだけなので、別の日へは移せません。'
+      :all.every(t=>t.date===to&&t.sec===sec)?'もう、そのSectionにあります。':'';
+    if(stop)return dialogError('pickMoveError',stop);
+    $('pickMove').close();moveChosen(to,sec);
+  });
+
+  // ---- Subにする・やめる（1つずつ。相手は選ばない。一覧の場所は動かさない） ----
+  const finishOf = time => computeForecast(calcRows(state.tasks),time,state.today).finishMs;
+  function setSub(t,on) {
+    const run=runningTasks(),time=now();
+    if(run.length>1&&run.includes(t)){          // 2つ以上を実行中なら、Mainは1つ。「入れ替え」と同じ
+      const main=on?run.find(x=>x!==t):t;
+      act('subSet',{main:main.title,subs:run.filter(x=>x!==main).map(x=>x.title)});return;
+    }
+    const was=finishOf(time);
+    taskAct('update',t,{set:{para:on}});
+    const end=finishOf(time),text=x=>stampText(x,state.today);
+    notify('「'+t.title+'」を'+(on?'Subにしました。':'Subから外しました。')
+      +(t.date!==state.today||was===null||end===null?'':text(was)===text(end)?'終了予定は '+text(end)+' のままです。':'終了予定 '+text(was)+' → '+text(end)),
+      true,button('元にもどす',()=>{closeNotice();taskAct('update',t,{set:{para:!on}});}));
+    $('notice').classList.add('float');
+  }
+
+  // ---- 1秒ごとに動く数字 ----
+  function tick() {
+    if(!state)return;
+    if(carry(state))return render();      // Sectionがかわった（render の終わりで、もう一度ここに来る）
+    const time=now(),rows=calcRows(state.tasks),isToday=state.date===state.today;
+    const plan=computeForecast(rows,time,state.today),all={};
+    [...state.tasks,...state.old].forEach(t=>{all[keyOf(t)]=t;});
+    const forecast={};state.tasks.forEach((t,i)=>{if(plan.forecasts[i]!=='')forecast[keyOf(t)]=plan.forecasts[i];});
+    const list=mine(),done=list.filter(t=>stateOf(t)==='done').length,subs=list.filter(countsAsSub);
+    const rest=list.length-done;
+    $('clock').textContent='現在：'+timeText(time);
+    $('taskCount').textContent=done+' / '+list.length;
+    $('taskLeft').textContent='残り '+rest+' 件';
+    $('gauge').closest('.tiles').style.setProperty('--progress',(list.length?100*done/list.length:0)+'%');
+    $('gauge').setAttribute('aria-label','タスクの消化 '+list.length+'件のうち'+done+'件が完了。残り'+rest+'件');
+    $('subCount').textContent=subs.length;$('subPlan').textContent='プラン '+hm(subs.reduce((n,t)=>n+t.estimate,0));
+    $('subActual').textContent='実績 '+hm(Math.floor(subs.reduce((n,t)=>n+elapsed(t,time),0)/MIN));
+    const ends=mine().map(t=>t.end).filter(Number.isFinite);
+    const finished=plan.finishMs===null&&ends.length&&mine().every(t=>stateOf(t)==='done');
+    $('etaLabel').textContent=finished||!isToday&&ends.length?'終了時刻':'終了予定';
+    $('eta').textContent=isToday&&plan.finishMs!==null?stampText(plan.finishMs,state.today):ends.length&&(finished||!isToday)?stampText(Math.max(...ends),state.date):'—';
+    const over=runningTasks().filter(t=>t.estimate>0&&elapsed(t,time)>t.estimate*60000);
+    $('overrun').classList.toggle('hidden',!over.length);
+    $('overrun').textContent=over.map(t=>'「'+t.title+'」').join('')+'が見積を超えています。残りは0分として終了予定を計算しています。';
+    renderBoard(sectionBoard(rows,state.sections,state.date,time,TZ),time);
+    const each=(cls,fn)=>document.querySelectorAll(cls).forEach(e=>{const t=all[e.dataset.key];if(t)e.textContent=fn(t);});
+    each('.task-duration',t=>actualDuration(elapsed(t,time)));
+    document.querySelectorAll('.row-duration').forEach(e=>{
+      const t=all[e.dataset.key];if(!t)return;
+      const ms=elapsed(t,time);e.textContent=actualHm(ms);
+      const timed=isRunning(t)&&t.estimate>0;
+      e.classList.toggle('timed',timed);
+      if(timed)e.style.setProperty('--percent',Math.min(100,100*ms/(t.estimate*MIN))+'%');
+      else e.style.removeProperty('--percent');
+    });
+    each('.forecast',t=>forecast[keyOf(t)]?'終了予定 '+stampText(forecast[keyOf(t)],t.date):'');
+  }
+  function renderBoard(list,time) {
+    const isToday=state.date===state.today,cur=isToday?sectionAt(time,state.today,state.sections,TZ):null;
+    const text=JSON.stringify([list.map(b=>[b.sec,hm(b.est),b.free===null?'':signedHm(b.free),b.over]),cur,state.date]);
+    if($('board').dataset.text!==text){
+      $('board').dataset.text=text;$('board').classList.toggle('hidden',!list.length);
+      // PCは3列・スマホは2列で、上から下へ読めるように並べる
+      const short=matchMedia('(max-width:900px)').matches,cols=matchMedia('(max-width:600px)').matches?2:3,per=Math.max(1,Math.ceil(list.length/cols));
+      $('board').style.gridTemplateRows='repeat('+per+',auto)';$('board').style.gridAutoFlow='column';
+      const long=v=>Math.max(4,...v.map(x=>x.length));
+      $('board').style.setProperty('--e',long(list.map(b=>hm(b.est))));$('board').style.setProperty('--f',long(list.map(b=>b.free===null?'':signedHm(b.free))));
+      $('board').replaceChildren(...list.map(b=>{
+        const c=button('',()=>{const h=[...document.querySelectorAll('#taskList .section-row')].find(x=>x.dataset.sec===b.sec);if(h)h.scrollIntoView({behavior:'smooth',block:'start'});},(b.over?'over ':'')+(b.sec===cur?'now':''));
+        const est=el('span','board-num'),free=el('span','board-num'+(b.free!==null&&Math.trunc(b.free)<0?' short-time':''));
+        est.append(el('i','',short?'見':'見積'),hm(b.est));if(b.free!==null)free.append(el('i','',short?'空':'空き'),signedHm(b.free));
+        c.append(el('span','board-name',b.sec),est,free);c.title=b.sec+'　見積の合計 '+hm(b.est)+(b.free===null?'':'　空き '+signedHm(b.free));return c;
+      }));
+    }
+    document.querySelectorAll('.section-free').forEach(e=>{
+      const b=list.find(x=>x.sec===e.dataset.sec),show=b&&b.free!==null&&!b.over;
+      e.textContent=show?'空き '+signedHm(b.free):'';e.classList.toggle('short-time',!!show&&Math.trunc(b.free)<0);
+    });
+  }
+
+  // ---- 修正・ルーチン ----
+  function dialogError(id,message) { $(id).textContent=message;$(id).classList.toggle('hidden',!message); }
+  function openEditor(t) {
+    editing=JSON.parse(JSON.stringify(t));
+    $('editTitle').value=t.title;$('editEstimate').value=hm(t.estimate);setOptions($('editSec'),t.sec);$('editProject').value=t.project;
+    setStampInputs();$('editDate').value=t.date;$('editStart').value=stampShow(t.start);$('editEnd').value=stampShow(t.end);$('editEval').value=t.eval;$('editPara').checked=t.para;
+    $('editDate').disabled=t.start!=null||isRoutineSeed(t);
+    $('editHint').textContent=t.start!=null?'始めたタスクの日付はかえられません。':isRoutineSeed(t)?'TCC2のルーチンは、始めるまで別の日に移せません。':'';
+    fillTimePicks(t);dialogError('editError','');$('editor').showModal();
+  }
+  // 開始・終了の欄。PCは字の欄にして、かな入力のままでも打てるようにする。iPhone は日時を選ぶ欄
+  // PCでは時刻だけを出し、タスクの日とちがう日のときだけ「12/21 23:30」と日付をつける。打つときも同じ
+  let stampTyped=false;
+  function setStampInputs() {
+    stampTyped=matchMedia('(pointer:fine)').matches;
+    ['editStart','editEnd'].forEach(id=>{const i=$(id);i.type=stampTyped?'text':'datetime-local';if(!stampTyped){delete i.dataset.num;return;}
+      i.dataset.num='stamp';i.autocomplete='off';i.placeholder='10:05';i.title='別の日のときは「12/21 23:30」のように、日付もつける';});
+  }
+  const stampShow = ms => ms==null?'':!stampTyped?localValue(ms):(jpDate(ms)===editing.date?'':Number(jpDate(ms).slice(5,7))+'/'+Number(jpDate(ms).slice(8))+' ')+timeText(ms);
+  /** 欄の時刻。空なら null、読めないときは NaN */
+  function stampOf(id) {
+    const text=$(id).value,t=editing;
+    if(!stampTyped)return fromLocal(text);
+    const v=foldStamp(text).trim();if(!v)return null;
+    const m=/^(?:(?:(\d{4})[\/-])?(\d{1,2})[\/-](\d{1,2}) )?(\S+)$/.exec(v),clock=m&&clockOf(m[4]);if(!clock)return NaN;
+    const [h,min]=clock.split(':').map(Number),at=key=>dayMs(key)+(h*60+min)*MIN,near=(list,ref)=>list.reduce((a,b)=>Math.abs(b-ref)<Math.abs(a-ref)?b:a);
+    if(m[2]){      // 年を書かないときは、タスクの日にいちばん近い年
+      const y=Number(t.date.slice(0,4)),days=(m[1]?[Number(m[1])]:[y-1,y,y+1]).map(n=>n+'-'+pad(m[2])+'-'+pad(m[3])).filter(k=>Number.isFinite(dayMs(k))&&jpDate(dayMs(k))===k);
+      return days.length?near(days.map(at),dayMs(t.date)):NaN;
+    }
+    // 時刻だけのときは、前の値（なければ現在。前の日のタスクなら、その日）にいちばん近い日。終了は、開始から16時間までのうちで選ぶ
+    const start=id==='editEnd'?stampOf('editStart'):null,time=now(),was=id==='editEnd'?t.end:t.start;
+    const ref=was??(start>0?(time>=start&&time-start<=960*MIN?time:start):t.date===state.today?time:dayMs(t.date)+DAY/2);
+    const list=[-1,0,1].map(d=>at(jpDate(ref+d*DAY))),fit=start>0?list.filter(ms=>ms>=start&&ms-start<=960*MIN):[];
+    return near(fit.length?fit:list,ref);
+  }
+  // 開始・終了の候補。押すと欄に入るだけで、「保存する」まで記録はかわらない
+  function fillTimePicks(t) {
+    const put=(id,ms)=>{$(id).value=stampShow(ms);dialogError('editError','');};
+    const ago=id=>[5,10,15,30].map(n=>button(n+'分前',()=>put(id,now()-n*MIN)));
+    // 直前の終了時刻＝ほかのタスクのうち、いちばん最近終わったものの終了時刻（終了の欄に時刻があれば、それより前で）
+    const lastEnd=()=>{const bound=stampOf('editEnd')||now(),ends=state.tasks.filter(x=>!(x.id===t.id&&x.date===t.date)&&x.end!=null&&x.end<=bound).map(x=>x.end);return ends.length?Math.max(...ends):null;};
+    $('startPicks').replaceChildren(
+      button('直前の終了時刻',()=>{const m=lastEnd();if(m==null)return dialogError('editError','この前に終わったタスクがありません。');put('editStart',m);}),
+      button('現在時刻',()=>put('editStart',now())),...ago('editStart'));
+    $('endPicks').replaceChildren(
+      button('見積もり通り',()=>{const s=stampOf('editStart'),m=minOf('editEstimate');if(!s||!(m>0))return dialogError('editError','見積もり通りにするには、開始と見積を入れてください。');put('editEnd',s+m*MIN);}),
+      // 開始から〜分後
+      ...[5,10,15].map(n=>button('開始から'+n+'分後',()=>{const s=stampOf('editStart');if(!s)return dialogError('editError','先に開始を入れてください。');put('editEnd',s+n*MIN);})),
+      button('現在時刻',()=>put('editEnd',now())),...ago('editEnd'));
+  }
+
+  // ---- 一覧の開始・終了を、その場で直す ----
+  // 開始・終了の時刻を押すと、すぐ下に時刻の欄と候補が出る。候補は押せばすぐ記録に入る。欄は「決定」・Enter・ほかの所を押すと入る。欄を空にして入れると、その時刻を消す
+  let timePop=null;
+  const timeEditable = (t,which) => which==='end' ? t.start!=null : t.start!=null||t.date===state.today;
+  function closeTimePop() { if(timePop){timePop.remove();timePop=null;} }
+  /** 打った「10:05」を、いまの値（なければ現在）にいちばん近い日の10:05にする（夜中をまたぐ Sleep などのため）。終了は、開始から16時間までのうちで選ぶ */
+  function clockToMs(t,which,text) {
+    const m=/^(\d{1,2}):(\d{2})$/.exec(text||'');if(!m)return null;
+    const ref=t[which]??now(),base=dayMs(jpDate(ref))+(Number(m[1])*60+Number(m[2]))*MIN;
+    let list=[-1,0,1].map(d=>base+d*DAY);
+    if(which==='end'){list=list.filter(ms=>ms>=t.start&&ms-t.start<=960*MIN);if(!list.length)return '終了が、開始より前になっています。';}
+    return list.reduce((a,b)=>Math.abs(b-ref)<Math.abs(a-ref)?b:a);
+  }
+  /** 候補。返すのは時刻か、入れられないわけ（字） */
+  function timeChoices(t,which) {
+    const ago=[5,10,15,30].map(n=>[n+'分前',()=>now()-n*MIN]);
+    if(which==='start'){
+      const lastEnd=()=>{const bound=t.end??now(),ends=state.tasks.filter(x=>!(x.id===t.id&&x.date===t.date)&&x.end!=null&&x.end<=bound).map(x=>x.end);return ends.length?Math.max(...ends):'この前に終わったタスクがありません。';};
+      return [['直前の終了時刻',lastEnd],['現在時刻',()=>now()],...ago];
+    }
+    return [['見積もり通り',()=>t.estimate>0?t.start+t.estimate*MIN:'見積がないので、見積もり通りにできません。'],
+      ...[5,10,15].map(n=>['開始から'+n+'分後',()=>t.start+n*MIN]),['現在時刻',()=>now()],...ago];
+  }
+  function timeWrong(t,which,ms) {
+    if(ms>now()+MIN)return 'まだ来ていない時刻は、記録に入れられません。';
+    if(which==='end'&&ms<t.start)return '終了が、開始より前になっています。';
+    if(which==='start'&&t.end!=null&&ms>t.end)return '開始が、終了よりあとになっています。';
+    return '';
+  }
+  function openTimePop(t,which,cell) {
+    closeTimePop();
+    const pop=el('div','time-pop'),name=which==='start'?'開始':'終了',msg=el('div','time-pop-error'),input=el('input');
+    pop.setAttribute('role','dialog');pop.setAttribute('aria-label',t.title+'の'+name+'の時刻');
+    const typed=matchMedia('(pointer:fine)').matches;      // PCは字の欄（時刻の専用の欄は、かな入力のままでは打てない）。iPhone は時刻を選ぶ欄
+    input.type=typed?'text':'time';if(typed){input.dataset.num='';input.autocomplete='off';input.placeholder='10:05';}
+    input.value=timeText(t[which]??now());input.setAttribute('aria-label',name+'の時刻');
+    const apply=ms=>{if(typeof ms==='string')return msg.textContent=ms;const wrong=timeWrong(t,which,ms);if(wrong)return msg.textContent=wrong;closeTimePop();if(ms!==t[which])taskAct('update',t,{set:{[which]:ms}});};
+    // 欄を空にして決めると、その時刻を消す。開始を消すと未着手に、終了を消すと実行中にもどる
+    const clear=()=>{
+      closeTimePop();if(t[which]==null)return;
+      taskAct('update',t,{set:which==='start'?{start:null,end:null}:{end:null}});
+      if(state.linked&&t.id.startsWith('task_'))notify('「'+t.title+'」の'+name+'を消しました。TCC2にもう送った時刻は、次の同期でもどってきます。そのときは、TCC2のほうで直してください。',true);
+    };
+    const commit=()=>{if(!foldNum(input.value)&&!input.validity.badInput)return clear();const ms=clockToMs(t,which,clockOf(input.value));apply(ms==null?'時刻は、10:05 か 1005 の形で入れてください。':ms);};
+    const ok=button('決定',commit,'primary'),orig=input.value;
+    pop.commit=()=>{if(input.value!==orig)commit();else closeTimePop();};      // ほかの所を押したとき：打ちかえていれば入れる
+    input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229){e.preventDefault();ok.click();}});
+    const head=el('div','time-pop-head');head.append(el('strong','',name),input,ok,button('×',closeTimePop,'quiet time-pop-close'));
+    const picks=el('div','time-picks');picks.append(...timeChoices(t,which).map(([label,fn])=>button(label,()=>apply(fn()))));
+    pop.append(head,picks,msg);placePop(pop,cell,400);
+    if(typed){input.focus();input.select();}      // iPhone では、いきなりキーボードを出さない
+  }
+  /** 押した所のすぐ下に出す。下に入りきらないときは、上に出す */
+  function placePop(pop,cell,wide) {
+    document.body.append(pop);timePop=pop;
+    const r=cell.getBoundingClientRect(),w=Math.min(wide,innerWidth-16);pop.style.width=w+'px';
+    pop.style.left=(Math.max(8,Math.min(r.right-w,innerWidth-w-8))+scrollX)+'px';
+    const h=pop.offsetHeight,below=r.bottom+6+h<=innerHeight||r.top-6-h<fixedHeight();
+    pop.style.top=((below?r.bottom+6:r.top-6-h)+scrollY)+'px';
+  }
+  /** 一覧の見積を、その場で直す。欄を空にして入れると、見積なしになる */
+  function openEstimatePop(t,cell) {
+    closeTimePop();
+    const pop=el('div','time-pop'),msg=el('div','time-pop-error'),input=el('input'),orig=t.estimate?hm(t.estimate):'';
+    pop.setAttribute('role','dialog');pop.setAttribute('aria-label',t.title+'の見積');
+    input.type='text';input.inputMode='decimal';input.dataset.num='est';input.autocomplete='off';input.placeholder='0:30';input.enterKeyHint='done';input.value=orig;input.setAttribute('aria-label','見積（時間:分）');
+    const commit=()=>{
+      const m=foldNum(input.value)?minutesOf(input.value):0;
+      if(Number.isNaN(m))return msg.textContent='見積は、0:30 や 1:30 の形で入れてください（24:00まで）。';
+      closeTimePop();if(m!==t.estimate)taskAct('update',t,{set:{estimate:m}});
+    };
+    const ok=button('決定',commit,'primary');
+    pop.commit=()=>{if(input.value!==orig)commit();else closeTimePop();};
+    input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229){e.preventDefault();commit();}});
+    const head=el('div','time-pop-head');head.append(el('strong','','見積'),input,ok,button('×',closeTimePop,'quiet time-pop-close'));
+    pop.append(head,msg);placePop(pop,cell,290);input.focus();input.select();
+  }
+  document.addEventListener('pointerdown',e=>{if(timePop&&!timePop.contains(e.target))timePop.commit();},true);
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeTimePop();});
+
+  // ---- 一覧のタスク名を、その場で直す ----
+  // 名前の上に入力の欄を重ねる。Enter かほかの所を押すと入り、Esc でやめる。空にしたときと、変えなかったときは何もしない
+  let titleEdit=null;
+  /** set を渡したとき（候補を選んだとき）は、それを入れる。渡さないときは、打った名前を入れる */
+  function closeTitleEdit(save,set) {
+    if(!titleEdit)return;
+    const {input,t,off}=titleEdit,v=input.value.trim();titleEdit=null;off();
+    if(!set&&save&&v&&v!==t.title)set={title:v};
+    if(set&&Object.keys(set).length)taskAct('update',t,{set});
+  }
+  function openTitleEdit(t,box) {
+    closeTitleEdit(true);closeTimePop();
+    if(!box.isConnected){      // 前の名前を入れて描きなおしたときは、新しい行の名前の所に出す
+      const row=[...document.querySelectorAll('#taskList .task-row')].find(x=>x.dataset.key===keyOf(t));
+      box=row&&row.querySelector('.row-title');if(!box)return;
+    }
+    // iPhone では、キーボードが出る前に、行を上のほうへ送っておく（キーボードが出たあとに動かすと、Safari の動きとぶつかって、欄がキーボードの裏にもどされる）
+    if(matchMedia('(pointer:coarse)').matches){const r0=box.getBoundingClientRect(),want=fixedHeight()+8;if(Math.abs(r0.top-want)>4)scrollBy(0,r0.top-want);}
+    const r=box.getBoundingClientRect(),input=el('input','title-edit'),list=el('div','suggest title-suggest'),vv=window.visualViewport;
+    input.value=t.title;input.setAttribute('aria-label','タスク名');input.enterKeyHint='done';input.autocomplete='off';
+    input.setAttribute('role','combobox');input.setAttribute('aria-autocomplete','list');input.setAttribute('aria-expanded','false');input.setAttribute('aria-controls','titleSuggest');
+    list.id='titleSuggest';list.setAttribute('role','listbox');list.hidden=true;
+    list.addEventListener('mousedown',e=>e.preventDefault());      // 一覧のすきまやつまみを押しても、欄から離れて、打ちかけの名前が入ってしまわないように
+    input.style.left=(r.left+scrollX-6)+'px';input.style.top=(r.top+r.height/2+scrollY)+'px';input.style.width=Math.max(180,r.width+12)+'px';
+    // 過去のタスクの候補。打つと出る。
+    // 選ぶと、名前とProjectがそろう（あとで同じタスクとして集計できるように）。見積は、まだないときだけ入れる
+    let found=[],at=-1;
+    const hideList=()=>{found=[];at=-1;list.hidden=true;list.replaceChildren();input.setAttribute('aria-expanded','false');input.removeAttribute('aria-activedescendant');};
+    const placeList=()=>{      // 欄のすぐ下に出す。下に場所がないとき（iPhone でキーボードが出ているとき）は、上の固定の枠にかぶせて上に出す
+      if(list.hidden)return;
+      const b=input.getBoundingClientRect(),top=(vv?vv.offsetTop:0),bottom=vv?vv.offsetTop+vv.height:innerHeight,w=Math.max(b.width,Math.min(440,innerWidth-16));
+      const below=bottom-b.bottom-12,above=b.top-top-12,up=below<180&&above>below;
+      list.style.width=w+'px';list.style.left=(Math.max(8,Math.min(b.left,innerWidth-w-8))+scrollX)+'px';
+      list.style.maxHeight=Math.max(120,up?above:below)+'px';
+      list.style.top=((up?b.top-4-list.offsetHeight:b.bottom+4)+scrollY)+'px';
+    };
+    const pick=s=>{
+      const set={};if(s.title!==t.title)set.title=s.title;if(s.project!==t.project)set.project=s.project;if(!(t.estimate>0)&&s.estimate>0)set.estimate=s.estimate;
+      closeTitleEdit(false,set);
+    };
+    const point=i=>{
+      at=i;[...list.children].forEach((row,k)=>{row.classList.toggle('on',k===i);row.setAttribute('aria-selected',String(k===i));if(k===i)row.scrollIntoView({block:'nearest'});});
+      if(i>=0)input.setAttribute('aria-activedescendant','title-suggest-'+i);else input.removeAttribute('aria-activedescendant');
+    };
+    const showList=()=>{
+      found=findPast(input.value).filter(s=>!(s.title===t.title&&s.project===t.project));at=-1;      // いまの名前のままのものは、出さない
+      if(!found.length)return hideList();
+      list.replaceChildren(...found.map((s,i)=>{
+        const row=el('div','suggest-item');row.id='title-suggest-'+i;row.setAttribute('role','option');row.setAttribute('aria-selected','false');
+        const sub=el('span','suggest-sub');[s.project,s.estimate>0?duration(s.estimate*60000):''].filter(Boolean).forEach(x=>sub.append(el('span','',x)));
+        row.append(el('span','suggest-name',s.title),sub);
+        row.addEventListener('mousedown',e=>e.preventDefault());      // 押しているあいだに、欄から離れて閉じないように
+        row.addEventListener('click',()=>pick(s));
+        return row;
+      }));
+      list.scrollTop=0;list.hidden=false;input.setAttribute('aria-expanded','true');placeList();
+    };
+    // キーボードが出たり、Safari が見える所を動かしたりしたら、候補の場所を合わせなおす
+    if(vv){vv.addEventListener('resize',placeList);vv.addEventListener('scroll',placeList);}
+    document.body.append(input,list);titleEdit={input,t,off:()=>{if(vv){vv.removeEventListener('resize',placeList);vv.removeEventListener('scroll',placeList);}input.remove();list.remove();}};
+    input.addEventListener('keydown',e=>{
+      if(e.isComposing||e.keyCode===229)return;      // 日本語の変換を決めるEnterでは、入れない（Safari は keyCode 229 で来る）
+      if(found.length&&(e.key==='ArrowDown'||e.key==='ArrowUp')){e.preventDefault();const n=found.length+1;point((at+1+(e.key==='ArrowDown'?1:n-1))%n-1);}
+      else if(e.key==='Enter'){e.preventDefault();if(at>=0)pick(found[at]);else closeTitleEdit(true);}
+      else if(e.key==='Escape'){e.preventDefault();if(found.length)hideList();else closeTitleEdit(false);}
+    });
+    input.addEventListener('input',showList);
+    // ほかの所を押すと入る。iPhone で候補を押したとき、先に閉じてしまわないよう、少し待ってから
+    input.addEventListener('blur',()=>setTimeout(()=>{if(titleEdit&&titleEdit.input===input&&document.activeElement!==input)closeTitleEdit(true);},200));
+    input.focus();input.select();
+  }
+
+  $('editForm').addEventListener('submit',e=>{
+    e.preventDefault();
+    const set={},t=editing,put=(k,v,old)=>{if(v!==old)set[k]=v;};
+    put('title',$('editTitle').value.trim(),t.title);put('estimate',minOf('editEstimate'),t.estimate);put('project',$('editProject').value.trim(),t.project);
+    put('eval',$('editEval').value.trim(),t.eval);put('para',$('editPara').checked,t.para);put('date',$('editDate').value||t.date,t.date);
+    if($('editSec').value)put('sec',$('editSec').value,t.sec);
+    if($('editStart').value!==stampShow(t.start))set.start=stampOf('editStart');
+    if($('editEnd').value!==stampShow(t.end))set.end=stampOf('editEnd');
+    const s=set.start!==undefined?set.start:t.start,n=set.end!==undefined?set.end:t.end;
+    const wrong=set.title===''?'タスク名を入れてください。':Number.isNaN(s)||Number.isNaN(n)?'開始・終了は、10:05 か 1005 の形で入れてください（別の日なら 12/21 23:30）。':s==null&&n!=null?'終了を入れるときは、開始も入れてください。':Math.max(s||0,n||0)>now()+MIN?'まだ来ていない時刻は、記録に入れられません。':s!=null&&n!=null&&n<s?'終了が、開始より前になっています。':'';
+    if(wrong){dialogError('editError',wrong);return;}
+    $('editor').close();
+    if(Object.keys(set).length)taskAct('update',t,{set});
+  });
+  // 作る画面と直す画面は同じもの。入れられるものに差をつけない
+  let routineEditing=null;      // r：直しているルーチン（作るときは null）、next：開いたときの「次に入れる日」、task：タスクから作るとき
+  function showRoutineEditor(v,r,task) {
+    const tomorrow=shiftKey(state.today,1),next=r&&nextRoutineDay(r)||tomorrow;
+    routineEditing={r:r&&JSON.parse(JSON.stringify(r)),next,task};
+    $('routineEditorHeading').textContent=r?'ルーチンを直す':'ルーチンを作る';$('routineEditSave').textContent=r?'保存する':'作る';
+    $('routineEditSource').textContent=task?task.date+' ／ '+stampText(task.start,task.date)+' → '+stampText(task.end,task.date)+' ／ 実績 '+actualDuration(elapsed(task)):'';
+    $('routineEditSource').classList.toggle('hidden',!task);
+    $('routineEditTitle').value=v.title;setOptions($('routineEditSec'),v.sec);$('routineEditSec').value=v.sec;$('routineEditProject').value=v.project;$('routineEditEstimate').value=hm(v.estimate);
+    $('routineEditKind').value=v.every?'every':'days';fillDays($('routineEditDays'));
+    $('routineEditDays').querySelectorAll('input').forEach(i=>{i.checked=!v.every&&v.days.includes(Number(i.value));});
+    $('routineEditN').value=v.every||3;$('routineEditFrom').min=tomorrow;$('routineEditFrom').value=next;
+    showRoutineKind();dialogError('routineEditError','');$('routineEditor').showModal();
+  }
+  function openRoutineEditor(id) { const r=state.routines.find(o=>o.id===id);if(r)showRoutineEditor(r,r); }
+  /** t：終わったタスクから作るとき。名前・Section・Projectと、実績を見積にして入れておく */
+  function openRoutineMaker(t) {
+    const every=[0,1,2,3,4,5,6];
+    showRoutineEditor(t?{title:t.title,sec:t.sec,project:t.project,estimate:Math.min(1440,Math.max(1,Math.ceil(elapsed(t)/60000))),days:every}:{title:'',sec:secNow(),project:'',estimate:10,days:every},null,t?JSON.parse(JSON.stringify(t)):null);
+  }
+  function showRoutineKind() {
+    const every=$('routineEditKind').value==='every',making=!routineEditing.r;
+    $('routineEditDays').classList.toggle('hidden',every);$('routineEditNBox').classList.toggle('hidden',!every);
+    $('routineEditEvery').classList.toggle('hidden',!every&&!making);$('routineEditEvery').classList.toggle('one',!every);
+    $('routineEditFromLabel').textContent=making?'この日から':'次に入れる日';
+  }
+  $('routineNew').onclick=()=>openRoutineMaker(null);
+  $('routineEditKind').onchange=showRoutineKind;
+  $('routineEditForm').addEventListener('submit',e=>{
+    e.preventDefault();const {r,next,task}=routineEditing,set={},est=$('routineEditEstimate').value,n=Number(foldNum($('routineEditN').value)),from=$('routineEditFrom').value,days=daysOf($('routineEditDays'));
+    const every=$('routineEditKind').value==='every',m=minOf('routineEditEstimate');
+    const title=$('routineEditTitle').value.trim(),sec=$('routineEditSec').value,project=$('routineEditProject').value.trim(),tcc=state.linked&&r&&r.id.startsWith('rtn_');
+    const wrong=!title?'名前を入れてください。':tcc&&!project&&r.project?'TCC2とつないでいるあいだは、Projectを空にできません。別のProjectを選んでください。':est===''||!(m>=0&&m<=1440)?'見積は、0:30 や 1:30 の形で入れてください（24:00まで）。':!every&&!days.length?'曜日を1つ以上選んでください。':every&&!(Number.isInteger(n)&&n>=2&&n<=365)?'日数は、2〜365で入れてください。':(every||!r)&&!(from&&(from===next||from>state.today))?(r?'次に入れる日は、':'「この日から」は、')+'明日からあとの日を選んでください。':'';
+    if(wrong){dialogError('routineEditError',wrong);return;}
+    if(!r){
+      const id=newId('r_');$('routineEditor').close();
+      act('routineAdd',{id,title,estimate:m,sec,project,from,...(every?{every:n}:{days})});
+      if(!task)openRoutine(id);      // 下の「ルーチン」から作ったときは、できたものを開いて見せる
+      const made=state.routines.find(o=>o.id===id),day=made&&nextRoutineDay(made);
+      notify('「'+title+'」のルーチンを作りました。'+(day?'最初に入る日は'+dayLabel(day)+'です。':''),true);return;
+    }
+    if(title!==r.title)set.title=title;if(sec&&sec!==r.sec)set.sec=sec;if(project!==r.project)set.project=project;if(m!==r.estimate)set.estimate=m;
+    if(every){if(n!==r.every||from!==next){set.every=n;set.from=from;}}
+    else if(r.every||days.join()!==r.days.join())set.days=days;
+    $('routineEditor').close();if(!Object.keys(set).length)return;
+    act('routineSet',{id:r.id,...set});
+    if(set.sec)openRoutine(r.id);      // 別のSectionへ移ったので、そこを開いて見せる
+    const now2=state.routines.find(o=>o.id===r.id),day=now2&&nextRoutineDay(now2);
+    notify('「'+title+'」を直しました。'+(day?'次に入る日は'+dayLabel(day)+'です。':'いまは停止中です。'),true);
+  });
+  function fillDays(box) { box.replaceChildren(...names.map((name,i)=>{const label=el('label','',name),input=el('input');input.type='checkbox';input.value=i;input.checked=true;label.prepend(input);return label;})); }
+  const daysOf = box => [...box.querySelectorAll('input:checked')].map(x=>Number(x.value));
+  $('routineDetails').addEventListener('toggle',()=>{if(state)renderRoutines();});
+  // ---- 設定 ----
+  const EXAMPLE=[['朝',0],['午前',540],['昼',720],['午後',780],['夜',1080]];   // Sectionがまだ決まっていないときに入れておく例
+  let settingsTouched=false;       // 書きかけのあいだは、シートの中身で書きなおさない
+  const clockText=m=>pad(Math.floor(m/60))+':'+pad(m%60);
+  const clockMin=text=>{const v=clockOf(text);return v?Number(v.slice(0,2))*60+Number(v.slice(3)):null;};
+  /** 設定の時刻の欄。PCは字の欄にして、かな入力のままでも打てるようにする。iPhone は時刻を選ぶ欄 */
+  const clockInput=i=>{const typed=matchMedia('(pointer:fine)').matches;i.type=typed?'text':'time';if(typed){i.dataset.num='';i.autocomplete='off';i.placeholder='10:05';}else delete i.dataset.num;};
+  const settingsSay=(message,good=false)=>{dialogError('settingsMessage',message);$('settingsMessage').classList.toggle('success',good);};   // ボタンのすぐ上に出す
+  const settingRows=()=>[...$('setSections').querySelectorAll('.set-section')];
+  function fillSettings() {
+    const text=JSON.stringify([state.dayStart,state.sections,state.linked]);
+    if($('setSections').dataset.text===text)return;
+    $('setSections').dataset.text=text;settingsSay('');
+    clockInput($('setDayStart'));$('setDayStart').value=clockText(state.dayStart);
+    $('addSection').classList.toggle('hidden',state.linked);
+    if(state.linked){
+      $('setSecNote').textContent='';
+      $('setSections').replaceChildren(...state.sections.map(x=>{const row=el('div','set-fixed');row.append(el('span','',hm(x[1])+'–'+hm(x[2])),el('span','',x[0]));return row;}));
+      return;
+    }
+    const has=state.sections.length>0,from=m=>(m-state.dayStart+1440)%1440;
+    $('setSecNote').textContent=has?'':'まだ決まっていないので、例を入れてあります。';
+    $('setSections').replaceChildren(...(has?[...state.sections].sort((a,b)=>from(a[1])-from(b[1])):EXAMPLE).map(x=>settingRow(x[0],x[1],has?x[0]:'')));
+    settingTop();
+  }
+  function settingRow(name,start,was) {
+    const row=el('div','set-section'),time=el('input'),title=el('input');
+    clockInput(time);time.value=start===null?'':clockText(start);time.setAttribute('aria-label','始まる時刻');
+    title.value=name;title.maxLength=40;title.autocomplete='off';title.placeholder='例：午前';title.setAttribute('aria-label','Sectionの名前');
+    row.dataset.was=was;row.append(time,title,button('消す',()=>{settingsTouched=true;row.remove();settingTop();},'quiet danger'));
+    return row;
+  }
+  /** いちばん上のSectionは、日付が変わる時刻から始まる */
+  function settingTop() {
+    settingRows().forEach((row,i)=>{const time=row.querySelector('input');time.disabled=i===0;time.title=i===0?'いちばん上は、日付が変わる時刻から始まります':'';const top=clockOf($('setDayStart').value);if(i===0&&top)time.value=top;});
+  }
+  $('settingsDetails').addEventListener('toggle',()=>{settingsTouched=false;$('setSections').dataset.text='';if(state&&$('settingsDetails').open)fillSettings();});
+  $('settingsForm').addEventListener('input',()=>{settingsTouched=true;settingsSay('');});
+  $('setDayStart').addEventListener('input',settingTop);
+  $('addSection').onclick=()=>{settingsTouched=true;const row=settingRow('',null,'');$('setSections').append(row);settingTop();row.querySelector('input:not(:disabled)').focus();};
+  $('settingsForm').addEventListener('submit',e=>{
+    e.preventDefault();
+    const dayStart=clockMin($('setDayStart').value),op={dayStart},moved=dayStart!==state.dayStart;
+    if(dayStart===null||dayStart>=720){settingsSay('日付が変わる時刻は、0:00〜11:59で入れてください。');return;}
+    if(!state.linked){
+      op.sections=settingRows().map((row,i)=>{const [time,title]=row.querySelectorAll('input');return {name:title.value.trim(),start:i?clockMin(time.value):dayStart,was:row.dataset.was};});
+      const plan=tfgSectionPlan_(op.sections,state.sections,dayStart);
+      if(plan.error){settingsSay(plan.error);return;}
+    }
+    settingsSay('');settingsTouched=false;$('setSections').dataset.text='';
+    act('settings',op);
+    settingsSay('設定を保存しました。'+(state.linked&&moved?'TCC2の「1日の開始時刻」も、'+hm(dayStart)+'にしてください。':''),true);
+  });
+  // ---- タスクを追加：過去のタスクの予測変換（選ぶと、名前・Project・見積が入る） ----
+  const SUGGEST_MAX=5;      // 多いと、下の行や欄をふさぐ
+  let suggestions=[],suggestAt=-1,beforePick=null;      // beforePick：選ぶ前の見積とProject（足したあと、もとにもどす）
+  const foldText = s => String(s).normalize('NFKC').toLowerCase().replace(/\s+/g,'');
+  function findPast(text) {
+    const q=foldText(text),found=new Map();if(!q)return [];
+    const put=(title,project,estimate,day,count)=>{
+      title=title.trim();const name=foldText(title),at=name.indexOf(q);if(at<0)return;
+      const key=JSON.stringify([title,project]),had=found.get(key);
+      if(had){if(day>=had.day){had.day=day;if(estimate>1)had.estimate=estimate;}return;}
+      found.set(key,{title,project,estimate,day,count,rank:name===q?0:at===0?1:2});
+    };
+    (past||[]).forEach(p=>put(...p));
+    if(state)state.tasks.forEach(t=>put(t.title,t.project,t.estimate,t.date,1));      // いま足したばかりのものも出す
+    return [...found.values()].sort((a,b)=>a.rank-b.rank||(a.day===b.day?b.count-a.count:a.day<b.day?1:-1)).slice(0,SUGGEST_MAX);
+  }
+  function closeSuggest() { suggestions=[];suggestAt=-1;$('suggest').hidden=true;$('suggest').replaceChildren();$('newTitle').setAttribute('aria-expanded','false');$('newTitle').removeAttribute('aria-activedescendant'); }
+  function suggestTasks() {
+    if(document.activeElement!==$('newTitle'))return closeSuggest();
+    suggestions=findPast($('newTitle').value);suggestAt=-1;
+    if(!suggestions.length)return closeSuggest();
+    $('suggest').replaceChildren(...suggestions.map((s,i)=>{
+      const row=el('div','suggest-item');row.id='suggest-'+i;row.setAttribute('role','option');row.setAttribute('aria-selected','false');
+      const sub=el('span','suggest-sub');[s.project,s.estimate>0?duration(s.estimate*60000):''].filter(Boolean).forEach(x=>sub.append(el('span','',x)));
+      row.append(el('span','suggest-name',s.title),sub);
+      row.addEventListener('mousedown',e=>e.preventDefault());      // 押しているあいだに、欄から離れて一覧が閉じないように
+      row.addEventListener('click',()=>pickSuggest(s));
+      return row;
+    }));
+    $('suggest').scrollTop=0;$('suggest').hidden=false;$('newTitle').setAttribute('aria-expanded','true');$('newTitle').removeAttribute('aria-activedescendant');
+  }
+  function pointSuggest(i) {
+    suggestAt=i;
+    [...$('suggest').children].forEach((row,k)=>{row.classList.toggle('on',k===i);row.setAttribute('aria-selected',String(k===i));if(k===i)row.scrollIntoView({block:'nearest'});});
+    if(i>=0)$('newTitle').setAttribute('aria-activedescendant','suggest-'+i);else $('newTitle').removeAttribute('aria-activedescendant');
+  }
+  function pickSuggest(s) {
+    if(!beforePick)beforePick={estimate:$('newEstimate').value,project:$('newProject').value};
+    $('newTitle').value=s.title;$('newProject').value=s.project;$('newEstimate').value=hm(s.estimate);
+    closeSuggest();$('addForm').querySelector('button[type=submit]').focus({preventScroll:true});
+  }
+  function undoPick() { if(!beforePick)return;$('newEstimate').value=beforePick.estimate;$('newProject').value=beforePick.project;beforePick=null; }
+  $('newTitle').addEventListener('input',()=>{if(!$('newTitle').value)undoPick();suggestTasks();});
+  $('newTitle').addEventListener('focus',suggestTasks);
+  $('newTitle').addEventListener('blur',closeSuggest);
+  $('suggest').addEventListener('mousedown',e=>e.preventDefault());      // 一覧のすきまやつまみを押しても、閉じないように
+  $('newTitle').addEventListener('keydown',e=>{
+    if(e.isComposing||e.keyCode===229||!suggestions.length)return;      // 漢字にかえているあいだのキーは、さわらない
+    if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();const n=suggestions.length+1;pointSuggest((suggestAt+1+(e.key==='ArrowDown'?1:n-1))%n-1);}
+    else if(e.key==='Enter'&&suggestAt>=0){e.preventDefault();pickSuggest(suggestions[suggestAt]);}
+    else if(e.key==='Escape'){e.preventDefault();closeSuggest();}
+  });
+  const touch=matchMedia('(pointer:coarse)').matches;
+  function typing(on) {
+    if(on===document.body.classList.contains('typing'))return;
+    document.body.classList.toggle('typing',on);
+    if(on)scrollBy(0,$('addDetails').getBoundingClientRect().top-8);
+  }
+  if(touch){
+    $('addForm').addEventListener('focusin',()=>typing(true));
+    $('addForm').addEventListener('focusout',()=>setTimeout(()=>{if(!$('addForm').contains(document.activeElement))typing(false);},0));
+  }
+  function showAdded(id) {
+    if(document.activeElement)document.activeElement.blur();
+    $('addDetails').open=false;typing(false);$('notice').classList.add('float');
+    const row=[...document.querySelectorAll('#taskList .task-row')].find(x=>x.dataset.id===id);
+    if(row)row.scrollIntoView({block:'center'});
+  }
+  $('addForm').addEventListener('submit',e=>{
+    e.preventDefault();const title=$('newTitle').value.trim();if(!title)return;
+    const id=newId('s_');act('add',{id,day:state.date,title,estimate:minOf('newEstimate'),sec:$('newSec').value,project:$('newProject').value.trim()});
+    $('newTitle').value='';undoPick();if(!touch)$('newTitle').focus();
+    notify('「'+title+'」を'+($('newSec').value?'「'+$('newSec').value+'」のいちばん下に':'')+'足しました。',true);if(touch)showAdded(id);
+  });
+  $('addDetails').addEventListener('toggle',()=>{if($('addDetails').open&&!$('newTitle').value&&state&&document.activeElement!==$('newTitle'))setOptions($('newSec'),secNow());});
+  $('cancelRoutineEdit').onclick=()=>$('routineEditor').close();
+  $('cancelEdit').onclick=()=>$('editor').close();
+
+  // ---- 日付の欄：PCでは、かな入力のままでも打てるようにする。iPhone は日付を選ぶ欄のまま ----
+  /** 打った日付を「2026-12-21」にする。「12/21」「1221」「12月21日」「21日」でもよい。年や月を書かないときは、今日にいちばん近い日。読めないときは空 */
+  function dayOf(text) {
+    const v=foldStamp(text).trim().replace(/[.ー-]/g,'/'),base=state.today,y=Number(base.slice(0,4)),mon=Number(base.slice(5,7));
+    const m=/^(\d{4})\/(\d{1,2})\/(\d{1,2})$/.exec(v)||/^(\d{4})(\d{2})(\d{2})$/.exec(v),d=/^(\d{1,2})\/(\d{1,2})$/.exec(v)||/^(\d{1,2})(\d{2})$/.exec(v),only=/^\d{1,2}$/.test(v);
+    const key=(a,b,c)=>a+'-'+pad(b)+'-'+pad(c);
+    const list=(m?[key(m[1],Number(m[2]),Number(m[3]))]:d?[y-1,y,y+1].map(n=>key(n,Number(d[1]),Number(d[2]))):only?[-1,0,1].map(k=>{const i=y*12+mon-1+k;return key(Math.floor(i/12),i%12+1,Number(v));}):[])
+      .filter(k=>Number.isFinite(dayMs(k))&&jpDate(dayMs(k))===k);
+    return list.length?list.reduce((a,b)=>Math.abs(dayMs(b)-dayMs(base))<Math.abs(dayMs(a)-dayMs(base))?b:a):'';
+  }
+  /** もとの日付の欄はそのまま使い（値・min・change）、その前に字の欄を重ねる。もとの欄は、カレンダーのボタンとして残す */
+  function typeDate(pick) {
+    const own=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value'),box=el('span','date-typed'),text=el('input','date-text');let dirty=false,fresh=false;
+    const show=()=>{dirty=false;text.setCustomValidity('');text.value=own.get.call(pick).replace(/-/g,'/');};
+    Object.defineProperty(pick,'value',{configurable:true,get(){return own.get.call(pick);},set(v){own.set.call(pick,v);if(!(dirty&&document.activeElement===text))show();}});      // 打っている途中の字は、描きなおしても消さない
+    text.type='text';text.dataset.num='stamp';text.autocomplete='off';text.placeholder='12/21';text.disabled=pick.disabled;
+    if(pick.getAttribute('aria-label'))text.setAttribute('aria-label',pick.getAttribute('aria-label'));
+    pick.classList.add('date-pick');pick.tabIndex=-1;pick.setAttribute('aria-label','カレンダーで選ぶ');pick.title='カレンダーで選ぶ';
+    pick.replaceWith(box);box.append(text,pick);show();
+    text.addEventListener('focus',()=>{fresh=true;});text.addEventListener('click',()=>{if(fresh)text.select();fresh=false;});
+    text.addEventListener('input',()=>{dirty=true;text.setCustomValidity('');});
+    text.addEventListener('change',()=>{
+      const day=dayOf(text.value);dirty=false;
+      if(day){own.set.call(pick,day);show();pick.dispatchEvent(new Event('change',{bubbles:true}));}
+      else if(pick.id==='date')show();      // 上の日付は、読めない字なら、いまの日付にもどす
+      else {own.set.call(pick,'');text.setCustomValidity('日付は、12/21 の形で入れてください。');}
+    });
+    pick.addEventListener('change',e=>{if(e.isTrusted)show();});
+    new MutationObserver(()=>{text.disabled=pick.disabled;}).observe(pick,{attributes:true,attributeFilter:['disabled']});
+  }
+  if(matchMedia('(pointer:fine)').matches)document.querySelectorAll('input[type=date]').forEach(typeDate);
+
+  // ---- 開いたときの場所 ----
+  let touched=false,leftAt=0;
+  ['touchstart','wheel','keydown','mousedown'].forEach(n=>addEventListener(n,()=>{touched=true;},{passive:true,capture:true}));
+  function showNow() {
+    if(touched||selectedDate||!state||state.date!==state.today)return;
+    const row=document.querySelector('#taskList .task-row.running')||document.querySelector('#taskList .task-row.task-next');
+    if(!row)return;
+    const r=row.getBoundingClientRect(),top=$('fixedTop').getBoundingClientRect().bottom;
+    if(r.top>=top&&r.bottom<innerHeight*.8)return;      // もう見えている
+    const before=row.previousElementSibling&&row.previousElementSibling.classList.contains('task-row')?row.previousElementSibling:row;      // すぐ前のタスクも1件見せる
+    scrollBy(0,before.getBoundingClientRect().top-fixedHeight()-8);
+  }
+
+  // ---- 日付・更新 ----
+  function showDay(day) {
+    if(!state)return;
+    selectedDate=!day||day===state.today?'':day;picking=false;
+    if(cache[selectedDate]){base=cache[selectedDate];replay();}
+    render();refresh();
+  }
+  $('refresh').onclick=()=>state&&state.linked?syncNow():refresh();
+  $('date').onchange=()=>{if($('date').value)showDay($('date').value);};
+  $('prev').onclick=()=>showDay(shiftKey($('date').value,-1));$('next').onclick=()=>showDay(shiftKey($('date').value,1));$('today').onclick=()=>showDay('');
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){leftAt=Date.now();return;}if(Date.now()-leftAt>10*MIN)touched=false;PWA.cover(base);refresh();});
+  addEventListener('online',()=>{failures=0;PWA.cover(base);refresh();});addEventListener('offline',()=>showSaveState());
+  addEventListener('resize',()=>{$('board').dataset.text='';tick();});
+  setInterval(()=>{if(!dragging)tick();},1000);
+  setInterval(()=>{if(!document.hidden)refresh();},60000);
+  // 前に見た今日の一覧があれば、先に出す。そのあとで、シートの中身に入れかえる
+  { const k=PWA.kept(); if(k){offset=k.offset;past=k.past;cache['']=base=k.state;replay();render();showNow();} }
+  PWA.start();
+  if(PWA.linked)refresh();
+</script>
+</body>
+</html>
